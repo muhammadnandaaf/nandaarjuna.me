@@ -1,183 +1,260 @@
-import { useState, useEffect } from 'react';
-import { projectsData, type Project } from '../types/project';
+import { useRef, useState, type KeyboardEvent } from 'react';
+import { getTechLogoUrl, type Project, type ProjectCategory } from '../models/project';
 
-export const ProjectGallery = () => {
-  const [activeTab, setActiveTab] = useState<'web' | 'data'>('web');
-  const [selected, setSelected] = useState<Project | null>(null);
+interface ProjectGalleryProps {
+  categories: readonly { id: ProjectCategory; label: string }[];
+  activeCategory: ProjectCategory;
+  onSelectCategory: (category: ProjectCategory) => void;
+  projects: readonly Project[];
+  categoryCounts: Record<ProjectCategory, number>;
+  onSelectProject: (project: Project, triggerEl: HTMLElement) => void;
+}
 
-  const filtered = projectsData.filter(p => p.category === activeTab);
-
-  const getTechLogo = (tech: string) => {
-    const iconMap: { [key: string]: string } = {
-      // AI & ML
-      "Python": "python",
-      "PyTorch": "pytorch",
-      "TensorFlow": "tensorflow",
-      "Keras": "keras",
-      "Hugging Face": "huggingface",
-      "OpenCV": "opencv",
-      "Scikit-learn": "scikitlearn",
-      "MLflow": "mlflow",
-      
-      // Backend & ERP (Odoo ditambahkan di sini)
-      "Odoo 17": "odoo",
-      "FastAPI": "fastapi",
-      "FAISS": "meta",
-      "Pandas": "pandas",
-      "NumPy": "numpy",
-      
-      // BI, Database & Deployment
-      "PostgreSQL": "postgresql",
-      "MySQL": "mysql",
-      "Metabase": "metabase",
-      "Streamlit": "streamlit",
-      "Docker": "docker",
-      "Prometheus": "prometheus",
-      "Grafana": "grafana",
-      
-      // Frontend & Libraries
-      "JavaScript (ES6+)": "javascript",
-      "Bootstrap 5": "bootstrap",
-      "SweetAlert2": "sweetalert2",
-      "React.js": "react",
-      "React + Vite": "vite",
-      "Tailwind CSS": "tailwindcss",
-      
-      // Database & PHP
-      "Laravel": "laravel"
-    };
-    
-    const iconSlug = iconMap[tech] || tech.toLowerCase().replace(/\s+/g, '');
-    return `https://cdn.simpleicons.org/${iconSlug}`;
-  };
-
-  useEffect(() => {
-    const handleEsc = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setSelected(null);
-    };
-    window.addEventListener('keydown', handleEsc);
-    // Ini bagian paling penting agar tidak lag
-    return () => window.removeEventListener('keydown', handleEsc);
-  }, []);
+function TechChip({ tech }: { tech: string }) {
+  const [iconFailed, setIconFailed] = useState(false);
 
   return (
-    <section className="py-24 px-10">
-      {/* Navigation - English Display */}
-      <div className="flex justify-center gap-12 mb-16 border-b border-white/5 pb-6">
-        {['web', 'data'].map((tab) => (
-          <button
-            key={tab}
-            onClick={() => setActiveTab(tab as 'web' | 'data')}
-            className={`text-[11px] font-black uppercase tracking-[0.4em] transition-all ${
-              activeTab === tab ? 'text-primary-orange' : 'text-slate-600 hover:text-slate-400'
-            }`}
-          >
-            {tab === 'web' ? 'Web Development' : 'Data Science & ML'}
-          </button>
-        ))}
-      </div>
+    <span className="neu-inset-sm px-2.5 py-1.5 rounded-[10px] inline-flex items-center gap-2 text-xs font-medium text-neu-secondary">
+      {!iconFailed && (
+        <span className="size-5 rounded-[6px] bg-neu-icon-plate inline-flex items-center justify-center shrink-0">
+          <img
+            src={getTechLogoUrl(tech)}
+            alt=""
+            aria-hidden="true"
+            width={14}
+            height={14}
+            loading="lazy"
+            decoding="async"
+            onError={() => setIconFailed(true)}
+            className="size-3.5 object-contain"
+          />
+        </span>
+      )}
+      <span>{tech}</span>
+    </span>
+  );
+}
 
-      {/* Cover Card */}
-      <div className="relative w-full overflow-hidden">
-        {/* Container Scroll Manual */}
-        <div className="flex gap-10 overflow-x-auto scrollbar-hide snap-x snap-mandatory pb-10">
-          {filtered.map((project) => (
-            <div 
-              key={project.id}
-              onClick={() => setSelected(project)}
-              className="min-w-75 md:min-w-112.5 snap-center group cursor-pointer"
-            >
-              {/* Image & Content ... */}
-              <div className="aspect-16/10 bg-dark-charcoal border border-white/10 overflow-hidden mb-6 rounded-2xl">
-                <img src={project.imageUrl} className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" alt={project.title} />
-              </div>
-              <h3 className="text-2xl font-black text-white uppercase">{project.title}</h3>
+function ProjectThumbnail({ src, title }: { src: string; title: string }) {
+  const [failed, setFailed] = useState(false);
 
-                {/* TECH STACK DENGAN LOGO */}
-              <div className="flex flex-wrap gap-3 mt-6">
-                {project.techStack.map(tech => (
-                  <div key={tech} className="flex items-center gap-2 bg-white/5 border border-white/10 px-2 py-1.5 rounded-md group/icon hover:border-primary-orange transition-all">
-                    <img 
-                      src={getTechLogo(tech)} 
-                      alt={tech} 
-                      className="w-4 h-4 object-contain"
-                      onError={(e) => (e.currentTarget.style.display = 'none')} 
-                    />
-                    <span className="text-[8px] font-bold text-slate-500 group-hover/icon:text-white uppercase tracking-widest">
-                      {tech}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Overlay Modal */}
-      {selected && (
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-6 bg-pure-black/95 backdrop-blur-xl transition-all duration-300 opacity-100">
-        <div className="max-w-6xl w-full bg-dark-charcoal border border-white/10 relative overflow-y-auto max-h-[90vh] scrollbar-hide rounded-4xl shadow-2xl transition-all duration-500 scale-100 opacity-100 ease-out">  
-                  
-            {/* Close Button */}
-            <button 
-            onClick={() => setSelected(null)} 
-            className="absolute top-8 right-10 z-30 text-slate-500 hover:text-primary-orange font-black tracking-[0.2em] text-[10px] uppercase transition-colors"
-          >
-            Close [Esc]
-          </button>
-
-            {/* Grid Container: Menggunakan items-center agar teks di kanan sejajar tengah dengan gambar di kiri */}
-            <div className="grid md:grid-cols-2 gap-10 p-8 md:p-12 items-center">
-              
-              {/* AREA GAMBAR: Dibuat Flex untuk Center Sempurna */}
-              <div className="flex items-center justify-center w-full overflow-hidden bg-transparent"> 
-              {/* bg-transparent: Menghilangkan sisa warna kotak di belakang gambar */}
-              <img 
-                src={selected.detailImage} 
-                alt={selected.title}
-                className="max-w-full h-auto max-h-[70vh] object-contain block shadow-none" 
-                // shadow-none: Menghilangkan bayangan jika ada agar benar-benar menyatu
-              />
-            </div>
-
-              {/* AREA TEKS */}
-              <div className="flex flex-col justify-center">
-                <span className="text-primary-orange text-[10px] font-bold tracking-[0.4em] uppercase mb-4">
-                  Project Overview
-                </span>
-                <h2 className="text-4xl font-black text-white uppercase tracking-tighter mb-6 leading-tight">
-                  {selected.title}
-                </h2>
-                <p className="text-slate-400 text-sm leading-relaxed mb-8">
-                  {selected.description}
-                </p>
-
-                <div className="space-y-6">
-                  <h4 className="text-white font-bold text-xs uppercase tracking-widest border-b border-white/10 pb-2 inline-block">
-                    Key Capabilities
-                  </h4>
-                  <ul className="space-y-3">
-                    {selected.features.map((f, i) => (
-                      <li key={i} className="text-slate-500 text-xs flex gap-3 items-center uppercase italic">
-                        <span className="text-primary-orange font-black">/</span> {f}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <a 
-                  href={selected.githubUrl}
-                  target="_blank"
-                  className="mt-10 block w-full py-4 bg-white text-black text-[10px] font-black uppercase tracking-widest text-center hover:bg-primary-orange transition-all"
-                >
-                  Documentation
-                </a>
-              </div>
-            </div>
-          </div>
+  return (
+    <div className="neu-inset rounded-[14px] p-2 overflow-hidden aspect-[16/10] flex items-center justify-center">
+      {!failed ? (
+        <img
+          src={src}
+          alt={`${title} screenshot`}
+          width={640}
+          height={400}
+          loading="lazy"
+          decoding="async"
+          onError={() => setFailed(true)}
+          className="w-full h-full object-cover rounded-[10px]"
+        />
+      ) : (
+        <div className="px-4 text-center">
+          <p className="font-display font-semibold text-sm text-neu-ink">{title}</p>
+          <p className="text-xs text-neu-muted mt-1">Preview unavailable</p>
         </div>
       )}
+    </div>
+  );
+}
+
+export function ProjectGallery({
+  categories,
+  activeCategory,
+  onSelectCategory,
+  projects,
+  categoryCounts,
+  onSelectProject,
+}: ProjectGalleryProps) {
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const [featured, ...rest] = projects;
+
+  const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    let nextIndex = index;
+    if (event.key === 'ArrowRight') nextIndex = (index + 1) % categories.length;
+    else if (event.key === 'ArrowLeft')
+      nextIndex = (index - 1 + categories.length) % categories.length;
+    else if (event.key === 'Home') nextIndex = 0;
+    else if (event.key === 'End') nextIndex = categories.length - 1;
+    else return;
+
+    event.preventDefault();
+    onSelectCategory(categories[nextIndex].id);
+    tabRefs.current[nextIndex]?.focus();
+  };
+
+  const fallbackCategory = categories.find((category) => category.id !== activeCategory);
+
+  return (
+    <section
+      id="projects"
+      aria-labelledby="projects-heading"
+      className="scroll-mt-24 py-14 sm:py-20 px-5 sm:px-8 lg:px-10"
+    >
+      <div className="max-w-6xl mx-auto">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
+          <div className="min-w-0">
+            <p className="font-display font-semibold text-sm text-neu-accent mb-2">
+              Selected Work
+            </p>
+            <h2
+              id="projects-heading"
+              className="font-display font-bold text-[clamp(1.75rem,3.4vw,2.5rem)] leading-tight tracking-tight text-neu-ink"
+            >
+              Projects &amp; Case Studies
+            </h2>
+          </div>
+
+          <div
+            role="tablist"
+            aria-label="Project categories"
+            className="neu-inset p-1.5 rounded-[16px] inline-flex flex-wrap gap-1.5 self-start md:self-auto"
+          >
+            {categories.map((category, index) => {
+              const isSelected = activeCategory === category.id;
+              return (
+                <button
+                  key={category.id}
+                  ref={(el) => {
+                    tabRefs.current[index] = el;
+                  }}
+                  type="button"
+                  role="tab"
+                  id={`tab-${category.id}`}
+                  aria-selected={isSelected}
+                  aria-controls={`panel-${category.id}`}
+                  tabIndex={isSelected ? 0 : -1}
+                  onClick={() => onSelectCategory(category.id)}
+                  onKeyDown={(event) => handleTabKeyDown(event, index)}
+                  className={`min-h-11 px-4 sm:px-5 rounded-[12px] font-display font-semibold text-sm inline-flex items-center gap-2 transition-all ${
+                    isSelected
+                      ? 'neu-raised-sm text-neu-accent'
+                      : 'text-neu-secondary hover:text-neu-ink'
+                  }`}
+                >
+                  <span>{category.label}</span>
+                  <span
+                    className={`text-xs font-semibold px-2 py-0.5 rounded-[8px] ${
+                      isSelected ? 'neu-inset-sm text-neu-accent' : 'text-neu-muted'
+                    }`}
+                  >
+                    {categoryCounts[category.id]}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div
+          role="tabpanel"
+          id={`panel-${activeCategory}`}
+          aria-labelledby={`tab-${activeCategory}`}
+        >
+          {projects.length === 0 ? (
+            <div className="neu-inset rounded-[20px] p-10 text-center">
+              <p className="font-display font-semibold text-lg text-neu-ink mb-2">
+                No projects listed in this category yet
+              </p>
+              <p className="text-sm text-neu-secondary mb-6">
+                Switch to another track to review available builds and case studies.
+              </p>
+              {fallbackCategory && (
+                <button
+                  type="button"
+                  onClick={() => onSelectCategory(fallbackCategory.id)}
+                  className="neu-interactive min-h-11 px-5 rounded-[14px] font-display font-semibold text-sm text-neu-ink"
+                >
+                  View {fallbackCategory.label}
+                </button>
+              )}
+            </div>
+          ) : (
+            <div className="space-y-8">
+              {featured && (
+                <button
+                  key={featured.id}
+                  type="button"
+                  onClick={(event) => onSelectProject(featured, event.currentTarget)}
+                  className="w-full text-left neu-interactive rounded-[20px] p-5 sm:p-7 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center group"
+                >
+                  <div className="lg:col-span-7 min-w-0">
+                    <ProjectThumbnail src={featured.imageUrl} title={featured.title} />
+                  </div>
+
+                  <div className="lg:col-span-5 flex flex-col gap-4 min-w-0">
+                    <div>
+                      <p className="text-xs font-semibold text-neu-accent mb-1.5">
+                        {featured.subtitle}
+                      </p>
+                      <h3 className="font-display font-bold text-2xl sm:text-3xl leading-snug text-neu-ink group-hover:text-neu-accent transition-colors">
+                        {featured.title}
+                      </h3>
+                    </div>
+
+                    <p className="text-sm sm:text-base text-neu-secondary leading-relaxed line-clamp-3">
+                      {featured.description}
+                    </p>
+
+                    <div className="flex flex-wrap gap-2">
+                      {featured.techStack.map((tech) => (
+                        <TechChip key={tech} tech={tech} />
+                      ))}
+                    </div>
+
+                    <span className="pt-2 font-display font-semibold text-sm text-neu-accent inline-flex items-center">
+                      Inspect project details
+                    </span>
+                  </div>
+                </button>
+              )}
+
+              {rest.length > 0 && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                  {rest.map((project) => (
+                    <button
+                      key={project.id}
+                      type="button"
+                      onClick={(event) => onSelectProject(project, event.currentTarget)}
+                      className="w-full text-left neu-interactive rounded-[20px] p-5 sm:p-6 flex flex-col gap-5 group min-w-0"
+                    >
+                      <ProjectThumbnail src={project.imageUrl} title={project.title} />
+
+                      <div className="flex-1 flex flex-col gap-3 min-w-0">
+                        <div>
+                          <p className="text-xs font-semibold text-neu-accent mb-1">
+                            {project.subtitle}
+                          </p>
+                          <h3 className="font-display font-bold text-xl leading-snug text-neu-ink group-hover:text-neu-accent transition-colors">
+                            {project.title}
+                          </h3>
+                        </div>
+
+                        <p className="text-sm text-neu-secondary leading-relaxed line-clamp-2">
+                          {project.description}
+                        </p>
+
+                        <div className="flex flex-wrap gap-2 pt-1 mt-auto">
+                          {project.techStack.map((tech) => (
+                            <TechChip key={tech} tech={tech} />
+                          ))}
+                        </div>
+
+                        <span className="pt-2 font-display font-semibold text-sm text-neu-accent">
+                          Inspect project details
+                        </span>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
     </section>
   );
-};
+}

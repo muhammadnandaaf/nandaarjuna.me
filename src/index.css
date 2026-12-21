@@ -1,29 +1,234 @@
 @import "tailwindcss";
 
-@theme {
-  --color-primary-orange: #FF6500; /* Ember Orange */
-  --color-deep-navy: #1E3E62;     /* Professional Navy */
-  --color-dark-charcoal: #0B192C; /* Deep Background */
-  --color-pure-black: #000000;    /* Absolute Base */
+:root,
+[data-theme="light"] {
+  --neu-base: #E6EBF2;
+  --neu-surface: #E6EBF2;
+  --neu-surface-elevated: #ECF0F6;
+  --neu-surface-inset: #DDE3EC;
+  --neu-ink: #0F1B2D;
+  --neu-secondary: #334155;
+  --neu-muted: #475569;
+  --neu-accent: #A83600;
+  --neu-accent-hover: #8F2E00;
+  --neu-on-accent: #FFFFFF;
+  --neu-shadow-light: #FAFCFF;
+  --neu-shadow-dark: #BFC9D7;
+  --neu-border: rgba(15, 27, 45, 0.14);
+  --neu-border-subtle: rgba(15, 27, 45, 0.08);
+  --neu-scrim: rgba(15, 27, 45, 0.58);
+  --neu-icon-plate: #F4F7FB;
 }
 
-@layer utilities {
-  /* Menyembunyikan scrollbar di semua browser */
-  .scrollbar-hide::-webkit-scrollbar {
-    display: none;
+[data-theme="dark"] {
+  --neu-base: #1B2230;
+  --neu-surface: #1B2230;
+  --neu-surface-elevated: #202838;
+  --neu-surface-inset: #151B27;
+  --neu-ink: #F1F5F9;
+  --neu-secondary: #CBD5E1;
+  --neu-muted: #94A3B8;
+  --neu-accent: #FF7A29;
+  --neu-accent-hover: #FF8E47;
+  --neu-on-accent: #0F172A;
+  --neu-shadow-light: #283347;
+  --neu-shadow-dark: #0E131C;
+  --neu-border: rgba(241, 245, 249, 0.10);
+  --neu-border-subtle: rgba(241, 245, 249, 0.06);
+  --neu-scrim: rgba(7, 10, 16, 0.78);
+  --neu-icon-plate: #E6EBF2;
+}
+
+@theme inline {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Work Sans", system-ui, -apple-system, sans-serif;
+
+  --color-neu-base: var(--neu-base);
+  --color-neu-surface: var(--neu-surface);
+  --color-neu-elevated: var(--neu-surface-elevated);
+  --color-neu-inset: var(--neu-surface-inset);
+  --color-neu-ink: var(--neu-ink);
+  --color-neu-secondary: var(--neu-secondary);
+  --color-neu-muted: var(--neu-muted);
+  --color-neu-accent: var(--neu-accent);
+  --color-neu-accent-hover: var(--neu-accent-hover);
+  --color-neu-on-accent: var(--neu-on-accent);
+  --color-neu-border: var(--neu-border);
+  --color-neu-border-subtle: var(--neu-border-subtle);
+  --color-neu-icon-plate: var(--neu-icon-plate);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--neu-base);
+    color: var(--neu-ink);
+    font-family: var(--font-sans);
   }
-  .scrollbar-hide {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
+
+  body {
+    background-color: var(--neu-base);
+    color: var(--neu-ink);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 220ms ease-out, color 220ms ease-out;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--neu-ink);
+    text-wrap: balance;
+  }
+
+  /* Base pointer affordance after Tailwind preflight (R-39) */
+  a[href],
+  button,
+  summary,
+  select,
+  label[for],
+  [role="button"],
+  [role="tab"],
+  [role="switch"] {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  :disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  /* High-contrast visible keyboard focus ring in both themes (R-32) */
+  :focus-visible {
+    outline: 3px solid var(--neu-accent);
+    outline-offset: 3px;
   }
 }
 
-body {
-  /* Menggunakan Hitam murni sebagai dasar untuk kedalaman visual */
-  @apply bg-pure-black text-slate-300 antialiased font-sans;
+/* Tactile Neumorphism surface primitives */
+@utility neu-raised {
+  background-color: var(--neu-surface);
+  border: 1px solid var(--neu-border);
+  box-shadow:
+    8px 8px 16px var(--neu-shadow-dark),
+    -8px -8px 16px var(--neu-shadow-light);
 }
 
-/* Scrollbar Industrial Style */
-::-webkit-scrollbar { height: 4px; width: 4px; }
-::-webkit-scrollbar-track { @apply bg-pure-black; }
-::-webkit-scrollbar-thumb { @apply bg-primary-orange rounded-full; }
+@utility neu-raised-elevated {
+  background-color: var(--neu-surface-elevated);
+  border: 1px solid var(--neu-border);
+  box-shadow:
+    10px 10px 22px var(--neu-shadow-dark),
+    -8px -8px 18px var(--neu-shadow-light);
+}
+
+@utility neu-raised-sm {
+  background-color: var(--neu-surface);
+  border: 1px solid var(--neu-border);
+  box-shadow:
+    4px 4px 9px var(--neu-shadow-dark),
+    -4px -4px 9px var(--neu-shadow-light);
+}
+
+@utility neu-inset {
+  background-color: var(--neu-surface-inset);
+  border: 1px solid var(--neu-border-subtle);
+  box-shadow:
+    inset 5px 5px 10px var(--neu-shadow-dark),
+    inset -5px -5px 10px var(--neu-shadow-light);
+}
+
+@utility neu-inset-sm {
+  background-color: var(--neu-surface-inset);
+  border: 1px solid var(--neu-border-subtle);
+  box-shadow:
+    inset 3px 3px 6px var(--neu-shadow-dark),
+    inset -3px -3px 6px var(--neu-shadow-light);
+}
+
+@utility neu-interactive {
+  background-color: var(--neu-surface);
+  border: 1px solid var(--neu-border);
+  box-shadow:
+    5px 5px 11px var(--neu-shadow-dark),
+    -5px -5px 11px var(--neu-shadow-light);
+  transition:
+    box-shadow 150ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 220ms ease-out,
+    border-color 220ms ease-out,
+    color 220ms ease-out,
+    transform 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  &:hover:not(:disabled) {
+    background-color: var(--neu-surface-elevated);
+    border-color: var(--neu-accent);
+  }
+
+  &:active:not(:disabled) {
+    background-color: var(--neu-surface-inset);
+    box-shadow:
+      inset 4px 4px 8px var(--neu-shadow-dark),
+      inset -4px -4px 8px var(--neu-shadow-light);
+    transform: translateY(1px);
+  }
+}
+
+@utility neu-accent-cta {
+  background-color: var(--neu-accent);
+  color: var(--neu-on-accent);
+  border: 1px solid transparent;
+  box-shadow:
+    5px 5px 12px var(--neu-shadow-dark),
+    -4px -4px 10px var(--neu-shadow-light);
+  transition:
+    background-color 180ms ease-out,
+    box-shadow 150ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  &:hover:not(:disabled) {
+    background-color: var(--neu-accent-hover);
+  }
+
+  &:active:not(:disabled) {
+    box-shadow:
+      inset 3px 3px 8px rgba(0, 0, 0, 0.28),
+      inset -2px -2px 6px rgba(255, 255, 255, 0.14);
+    transform: translateY(1px);
+  }
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 60;
+  padding: 0.75rem 1.25rem;
+  border-radius: 14px;
+  background-color: var(--neu-accent);
+  color: var(--neu-on-accent);
+  font-weight: 600;
+  transition: top 150ms ease-out;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

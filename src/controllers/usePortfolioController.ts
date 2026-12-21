@@ -1,0 +1,67 @@
+import { useCallback, useRef, useState } from 'react';
+import { certificatesData } from '../models/certificate';
+import { profileData } from '../models/profile';
+import {
+  PROJECT_CATEGORIES,
+  projectsData,
+  type Project,
+  type ProjectCategory,
+} from '../models/project';
+
+const INITIAL_CERTIFICATES = 6;
+
+export function usePortfolioController() {
+  const [activeCategory, setActiveCategory] = useState<ProjectCategory>('web');
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [showAllCertificates, setShowAllCertificates] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const lastTriggerRef = useRef<HTMLElement | null>(null);
+
+  const filteredProjects = projectsData.filter((project) => project.category === activeCategory);
+
+  const categoryCounts: Record<ProjectCategory, number> = {
+    web: projectsData.filter((project) => project.category === 'web').length,
+    data: projectsData.filter((project) => project.category === 'data').length,
+  };
+
+  const visibleCertificates = showAllCertificates
+    ? certificatesData
+    : certificatesData.slice(0, INITIAL_CERTIFICATES);
+
+  const openProject = useCallback((project: Project, triggerEl?: HTMLElement | null) => {
+    lastTriggerRef.current =
+      triggerEl ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
+    setSelectedProject(project);
+  }, []);
+
+  const closeProject = useCallback(() => {
+    setSelectedProject(null);
+    window.requestAnimationFrame(() => {
+      lastTriggerRef.current?.focus();
+    });
+  }, []);
+
+  const toggleCertificates = useCallback(() => setShowAllCertificates((prev) => !prev), []);
+  const toggleMobileMenu = useCallback(() => setMobileMenuOpen((prev) => !prev), []);
+  const closeMobileMenu = useCallback(() => setMobileMenuOpen(false), []);
+
+  return {
+    profile: profileData,
+    categories: PROJECT_CATEGORIES,
+    activeCategory,
+    setActiveCategory,
+    filteredProjects,
+    categoryCounts,
+    selectedProject,
+    openProject,
+    closeProject,
+    visibleCertificates,
+    totalCertificates: certificatesData.length,
+    hasMoreCertificates: certificatesData.length > INITIAL_CERTIFICATES,
+    showAllCertificates,
+    toggleCertificates,
+    mobileMenuOpen,
+    toggleMobileMenu,
+    closeMobileMenu,
+  };
+}
