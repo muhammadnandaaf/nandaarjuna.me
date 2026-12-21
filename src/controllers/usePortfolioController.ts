@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from 'react';
-import { certificatesData } from '../models/certificate';
+import { certificatesData, type Certificate } from '../models/certificate';
 import { profileData } from '../models/profile';
 import {
   PROJECT_CATEGORIES,
@@ -13,6 +13,7 @@ const INITIAL_CERTIFICATES = 6;
 export function usePortfolioController() {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('web');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [selectedCertificate, setSelectedCertificate] = useState<Certificate | null>(null);
   const [showAllCertificates, setShowAllCertificates] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const lastTriggerRef = useRef<HTMLElement | null>(null);
@@ -31,11 +32,30 @@ export function usePortfolioController() {
   const openProject = useCallback((project: Project, triggerEl?: HTMLElement | null) => {
     lastTriggerRef.current =
       triggerEl ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
+    setSelectedCertificate(null);
     setSelectedProject(project);
   }, []);
 
   const closeProject = useCallback(() => {
     setSelectedProject(null);
+    window.requestAnimationFrame(() => {
+      lastTriggerRef.current?.focus();
+    });
+  }, []);
+
+  const openCertificate = useCallback(
+    (certificate: Certificate, triggerEl?: HTMLElement | null) => {
+      lastTriggerRef.current =
+        triggerEl ??
+        (document.activeElement instanceof HTMLElement ? document.activeElement : null);
+      setSelectedProject(null);
+      setSelectedCertificate(certificate);
+    },
+    [],
+  );
+
+  const closeCertificate = useCallback(() => {
+    setSelectedCertificate(null);
     window.requestAnimationFrame(() => {
       lastTriggerRef.current?.focus();
     });
@@ -55,6 +75,9 @@ export function usePortfolioController() {
     selectedProject,
     openProject,
     closeProject,
+    selectedCertificate,
+    openCertificate,
+    closeCertificate,
     visibleCertificates,
     totalCertificates: certificatesData.length,
     hasMoreCertificates: certificatesData.length > INITIAL_CERTIFICATES,

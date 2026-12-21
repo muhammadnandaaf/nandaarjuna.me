@@ -60,7 +60,7 @@ export function Navbar({
               <a
                 key={item.href}
                 href={item.href}
-                className="min-h-11 px-4 inline-flex items-center rounded-[14px] text-sm font-medium text-neu-secondary hover:text-neu-accent hover:bg-neu-elevated transition-colors"
+                className="neu-nav-link min-h-11 px-4 inline-flex items-center rounded-[14px] text-sm font-medium text-neu-secondary hover:text-neu-accent"
               >
                 {item.label}
               </a>
@@ -73,7 +73,7 @@ export function Navbar({
               onClick={onToggleTheme}
               aria-pressed={isDark}
               aria-label={isDark ? 'Switch to light neumorphism theme' : 'Switch to dark neumorphism theme'}
-              className="neu-interactive min-h-11 px-3.5 rounded-[14px] inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-neu-ink"
+              className="neu-btn min-h-11 px-3.5 rounded-[14px] inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-neu-ink"
             >
               {isDark ? (
                 <SunIcon className="size-4 text-neu-accent shrink-0" size={16} />
@@ -89,7 +89,7 @@ export function Navbar({
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-nav-drawer"
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="md:hidden neu-interactive min-h-11 px-3.5 rounded-[14px] inline-flex items-center gap-2 text-xs font-semibold text-neu-ink"
+              className="md:hidden neu-btn min-h-11 px-3.5 rounded-[14px] inline-flex items-center gap-2 text-xs font-semibold text-neu-ink"
             >
               {mobileMenuOpen ? (
                 <CloseIcon className="size-4 shrink-0" size={16} />
@@ -112,7 +112,7 @@ export function Navbar({
                 key={item.href}
                 href={item.href}
                 onClick={onCloseMobileMenu}
-                className="neu-interactive min-h-11 px-4 rounded-[14px] flex items-center text-sm font-medium text-neu-ink"
+                className="neu-btn min-h-11 px-4 rounded-[14px] flex items-center text-sm font-medium text-neu-ink"
               >
                 {item.label}
               </a>

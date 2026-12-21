@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import type { Certificate } from '../models/certificate';
-import { ExternalLinkIcon } from './Icons';
 
 interface CertificationSectionProps {
   certificates: readonly Certificate[];
@@ -8,6 +7,7 @@ interface CertificationSectionProps {
   hasMore: boolean;
   showAll: boolean;
   onToggleShowAll: () => void;
+  onSelectCertificate: (certificate: Certificate, triggerEl: HTMLElement) => void;
 }
 
 function IssuerLogo({ src, issuer }: { src: string; issuer: string }) {
@@ -49,6 +49,7 @@ export function CertificationSection({
   hasMore,
   showAll,
   onToggleShowAll,
+  onSelectCertificate,
 }: CertificationSectionProps) {
   return (
     <section
@@ -78,7 +79,7 @@ export function CertificationSection({
               type="button"
               onClick={onToggleShowAll}
               aria-expanded={showAll}
-              className="neu-interactive min-h-11 px-5 rounded-[14px] font-display font-semibold text-sm text-neu-ink self-start sm:self-auto"
+              className="neu-btn min-h-11 px-5 rounded-[14px] font-display font-semibold text-sm text-neu-ink self-start sm:self-auto"
             >
               {showAll ? 'Show fewer certifications' : `Show all ${totalCount} certifications`}
             </button>
@@ -97,22 +98,20 @@ export function CertificationSection({
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             {certificates.map((cert) => (
-              <a
+              <button
                 key={cert.id}
-                href={cert.pdfPath}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="neu-interactive rounded-[20px] p-5 sm:p-6 flex flex-col justify-between gap-6 group min-w-0"
+                type="button"
+                onClick={(event) => onSelectCertificate(cert, event.currentTarget)}
+                className="w-full text-left neu-interactive rounded-[20px] p-5 sm:p-6 flex flex-col justify-between gap-6 group min-w-0"
               >
-                <div className="flex items-start justify-between gap-4">
+                <div className="w-full flex items-start justify-between gap-4">
                   <IssuerLogo src={cert.logoUrl} issuer={cert.issuer} />
                   <div className="text-right shrink-0">
                     <span className="block text-xs font-semibold text-neu-muted">
                       {cert.issueDate}
                     </span>
-                    <span className="mt-1.5 inline-flex items-center gap-1 neu-inset-sm px-2.5 py-1 rounded-[8px] text-xs font-semibold text-neu-accent">
-                      <span>PDF</span>
-                      <ExternalLinkIcon className="size-3.5 shrink-0" size={14} />
+                    <span className="mt-1.5 inline-flex items-center neu-inset-sm px-2.5 py-1 rounded-[8px] text-xs font-semibold text-neu-accent">
+                      Preview PDF
                     </span>
                   </div>
                 </div>
@@ -125,7 +124,7 @@ export function CertificationSection({
                     {cert.issuer}
                   </p>
                 </div>
-              </a>
+              </button>
             ))}
           </div>
         )}

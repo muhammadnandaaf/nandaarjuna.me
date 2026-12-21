@@ -4,7 +4,7 @@
 > Reading this as: Personal technical portfolio for recruiters and engineering collaborators, in a tactile Light & Dark Neumorphism (Soft UI Evolution) style, dial `ENERGY 2 / RHYTHM 2 / MOTION 2`.
 
 - **Dial:** `ENERGY 2 / RHYTHM 2 / MOTION 2`
-- **Identity Motif:** Sculpted monochrome clay surfaces (extruded controls, inset recessed wells) paired with one restrained Ember Orange accent (`#A83600` Light / `#FF7A29` Dark) reserved for active indicators, focus rings, and the primary CTA.
+- **Identity Motif:** Pure borderless sculpted clay surfaces (extruded outward and recessed inward via dual shadows) paired with Ember Orange (`#A83600`) in Light Mode and Light Mode porcelain (`#E6EBF2`) as the crisp monochrome accent in Dark Mode.
 
 ## Color Tokens & Verified WCAG AA/AAA Contrast
 
@@ -12,16 +12,15 @@
 |---|---|---|---|---|---|
 | `--neu-base` | `#E6EBF2` | Base | `#1B2230` | Base | Page ground plane |
 | `--neu-surface` | `#E6EBF2` | Base | `#1B2230` | Base | Default neumorphic surface |
-| `--neu-surface-elevated` | `#ECF0F6` | Raised | `#202838` | Raised | Modal & subtle highlight tint |
-| `--neu-surface-inset` | `#DDE3EC` | Recessed | `#151B27` | Recessed | Inset wells, active tabs, image frames |
+| `--neu-surface-elevated` | `#ECF0F6` | Raised | `#202838` | Raised | Modal & subtle outward hover lift |
+| `--neu-surface-inset` | `#DDE3EC` | Recessed | `#151B27` | Recessed | Inset wells, active tabs, pressed state |
 | `--neu-ink` | `#0F1B2D` | 14.43:1 (13.41:1 on inset) | `#F1F5F9` | 13.48:1 | Primary headings and body |
 | `--neu-secondary` | `#334155` | 8.64:1 | `#CBD5E1` | 9.95:1 | Body copy and descriptions |
 | `--neu-muted` | `#475569` | 6.33:1 (5.88:1 on inset) | `#94A3B8` | 5.76:1 | Metadata, dates, subtle labels |
-| `--neu-accent` | `#A83600` | 5.49:1 (5.10:1 on inset) | `#FF7A29` | 5.67:1 | Active tab, focus ring, primary CTA |
-| `--neu-on-accent` | `#FFFFFF` | 6.58:1 on `#A83600` | `#0F172A` | 6.72:1 on `#FF7A29` | Text on accent buttons |
+| `--neu-accent` | `#A83600` | 5.49:1 (5.10:1 on inset) | `#E6EBF2` | 12.33:1 (13.30:1 on base) | Active tab, focus ring, primary CTA |
+| `--neu-on-accent` | `#FFFFFF` | 6.58:1 on `#A83600` | `#1B2230` | 13.30:1 on `#E6EBF2` | Text on accent buttons |
 | `--neu-shadow-light` | `#FAFCFF` | Top-left light | `#283347` | Top-left rim light | Dual-shadow highlight |
 | `--neu-shadow-dark` | `#BFC9D7` | Bottom-right shadow | `#0E131C` | Bottom-right cast shadow | Dual-shadow depth |
-| `--neu-border` | `rgba(15, 27, 45, 0.14)` | Structural edge | `rgba(241, 245, 249, 0.09)` | Structural edge | Soft UI Evolution edge clarity |
 
 ## Typography (`ui-ux-pro-max` Pairing #11: Geometric Modern)
 - **Display / Headings:** `Outfit` (600-800) chosen for clean geometric proportions that complement sculpted neumorphic contours without mimicking default AI fonts.
@@ -35,7 +34,7 @@
 - **Radius scale:** `10px` (compact tech chips), `14px` (buttons, tabs, social tiles), `20px` (project/certificate cards, portrait frame), `26px` (project modal).
 
 ## Motion Tokens (R-19, R-39)
-- **Press feedback:** `150ms cubic-bezier(0.2, 0.8, 0.2, 1)` (extruded to recessed shadow shift without layout bounce).
-- **Hover / state change:** `220ms ease-out`.
+- **Tactile hover & press:** Cards pop outward (`200ms cubic-bezier(0.2, 0.8, 0.2, 1)`) and sink inward on press without any border; buttons press smoothly inward on hover/click (`180ms`).
+- **Modal pop-up:** `240ms cubic-bezier(0.22, 1.15, 0.36, 1)` scale `0.94 -> 1` + `translateY(16px -> 0)` paired with `180ms` backdrop fade.
 - **Reduced motion:** All transitions and animations collapse under `@media (prefers-reduced-motion: reduce)`.
 

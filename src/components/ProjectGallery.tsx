@@ -39,7 +39,7 @@ function ProjectThumbnail({ src, title }: { src: string; title: string }) {
   const [failed, setFailed] = useState(false);
 
   return (
-    <div className="neu-inset rounded-[14px] p-2 overflow-hidden aspect-[16/10] flex items-center justify-center">
+    <div className="neu-inset rounded-[14px] p-2 overflow-hidden aspect-16/10 flex items-center justify-center">
       {!failed ? (
         <img
           src={src}
@@ -166,7 +166,7 @@ export function ProjectGallery({
                 <button
                   type="button"
                   onClick={() => onSelectCategory(fallbackCategory.id)}
-                  className="neu-interactive min-h-11 px-5 rounded-[14px] font-display font-semibold text-sm text-neu-ink"
+                  className="neu-btn min-h-11 px-5 rounded-[14px] font-display font-semibold text-sm text-neu-ink"
                 >
                   View {fallbackCategory.label}
                 </button>

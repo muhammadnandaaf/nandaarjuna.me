@@ -42,7 +42,7 @@ export function Hero({ profile }: HeroProps) {
             </a>
             <a
               href={`mailto:${profile.email}`}
-              className="neu-interactive min-h-12 px-6 py-3 rounded-[14px] inline-flex items-center justify-center gap-2.5 font-display font-semibold text-sm sm:text-base text-neu-ink"
+              className="neu-btn min-h-12 px-6 py-3 rounded-[14px] inline-flex items-center justify-center gap-2.5 font-display font-semibold text-sm sm:text-base text-neu-ink"
             >
               <MailIcon className="size-4 text-neu-accent shrink-0" size={16} />
               <span>Send an Email</span>
@@ -51,8 +51,8 @@ export function Hero({ profile }: HeroProps) {
         </div>
 
         <div className="md:col-span-5 flex justify-center md:justify-end">
-          <div className="neu-raised rounded-[20px] p-4 sm:p-5 w-full max-w-[320px] sm:max-w-[350px]">
-            <div className="neu-inset rounded-[14px] p-2 overflow-hidden aspect-[4/5] flex items-center justify-center">
+          <div className="neu-raised rounded-[20px] p-4 sm:p-5 w-full max-w-80 sm:max-w-[350px]">
+            <div className="neu-inset rounded-[14px] p-2 overflow-hidden aspect-4/5 flex items-center justify-center">
               {!imageError ? (
                 <img
                   src={profile.avatarUrl}

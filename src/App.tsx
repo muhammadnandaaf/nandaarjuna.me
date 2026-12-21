@@ -1,3 +1,4 @@
+import { CertificateModal } from './components/CertificateModal';
 import { CertificationSection } from './components/CertificationSection';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
@@ -46,6 +47,7 @@ export default function App() {
           hasMore={portfolio.hasMoreCertificates}
           showAll={portfolio.showAllCertificates}
           onToggleShowAll={portfolio.toggleCertificates}
+          onSelectCertificate={portfolio.openCertificate}
         />
       </main>
 
@@ -56,6 +58,14 @@ export default function App() {
           key={portfolio.selectedProject.id}
           project={portfolio.selectedProject}
           onClose={portfolio.closeProject}
+        />
+      )}
+
+      {portfolio.selectedCertificate && (
+        <CertificateModal
+          key={portfolio.selectedCertificate.id}
+          certificate={portfolio.selectedCertificate}
+          onClose={portfolio.closeCertificate}
         />
       )}
     </div>

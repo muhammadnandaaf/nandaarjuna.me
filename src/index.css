@@ -14,8 +14,6 @@
   --neu-on-accent: #FFFFFF;
   --neu-shadow-light: #FAFCFF;
   --neu-shadow-dark: #BFC9D7;
-  --neu-border: rgba(15, 27, 45, 0.14);
-  --neu-border-subtle: rgba(15, 27, 45, 0.08);
   --neu-scrim: rgba(15, 27, 45, 0.58);
   --neu-icon-plate: #F4F7FB;
 }
@@ -28,13 +26,11 @@
   --neu-ink: #F1F5F9;
   --neu-secondary: #CBD5E1;
   --neu-muted: #94A3B8;
-  --neu-accent: #FF7A29;
-  --neu-accent-hover: #FF8E47;
-  --neu-on-accent: #0F172A;
+  --neu-accent: #E6EBF2;
+  --neu-accent-hover: #F4F7FB;
+  --neu-on-accent: #1B2230;
   --neu-shadow-light: #283347;
   --neu-shadow-dark: #0E131C;
-  --neu-border: rgba(241, 245, 249, 0.10);
-  --neu-border-subtle: rgba(241, 245, 249, 0.06);
   --neu-scrim: rgba(7, 10, 16, 0.78);
   --neu-icon-plate: #E6EBF2;
 }
@@ -53,8 +49,6 @@
   --color-neu-accent: var(--neu-accent);
   --color-neu-accent-hover: var(--neu-accent-hover);
   --color-neu-on-accent: var(--neu-on-accent);
-  --color-neu-border: var(--neu-border);
-  --color-neu-border-subtle: var(--neu-border-subtle);
   --color-neu-icon-plate: var(--neu-icon-plate);
 }
 
@@ -110,96 +104,189 @@
   }
 }
 
-/* Tactile Neumorphism surface primitives */
-@utility neu-raised {
-  background-color: var(--neu-surface);
-  border: 1px solid var(--neu-border);
-  box-shadow:
-    8px 8px 16px var(--neu-shadow-dark),
-    -8px -8px 16px var(--neu-shadow-light);
-}
-
-@utility neu-raised-elevated {
-  background-color: var(--neu-surface-elevated);
-  border: 1px solid var(--neu-border);
-  box-shadow:
-    10px 10px 22px var(--neu-shadow-dark),
-    -8px -8px 18px var(--neu-shadow-light);
-}
-
-@utility neu-raised-sm {
-  background-color: var(--neu-surface);
-  border: 1px solid var(--neu-border);
-  box-shadow:
-    4px 4px 9px var(--neu-shadow-dark),
-    -4px -4px 9px var(--neu-shadow-light);
-}
-
-@utility neu-inset {
-  background-color: var(--neu-surface-inset);
-  border: 1px solid var(--neu-border-subtle);
-  box-shadow:
-    inset 5px 5px 10px var(--neu-shadow-dark),
-    inset -5px -5px 10px var(--neu-shadow-light);
-}
-
-@utility neu-inset-sm {
-  background-color: var(--neu-surface-inset);
-  border: 1px solid var(--neu-border-subtle);
-  box-shadow:
-    inset 3px 3px 6px var(--neu-shadow-dark),
-    inset -3px -3px 6px var(--neu-shadow-light);
-}
-
-@utility neu-interactive {
-  background-color: var(--neu-surface);
-  border: 1px solid var(--neu-border);
-  box-shadow:
-    5px 5px 11px var(--neu-shadow-dark),
-    -5px -5px 11px var(--neu-shadow-light);
-  transition:
-    box-shadow 150ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    background-color 220ms ease-out,
-    border-color 220ms ease-out,
-    color 220ms ease-out,
-    transform 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
-
-  &:hover:not(:disabled) {
-    background-color: var(--neu-surface-elevated);
-    border-color: var(--neu-accent);
+/* Pure borderless tactile Neumorphism primitives */
+@layer utilities {
+  .neu-raised {
+    background-color: var(--neu-surface);
+    border: 0;
+    box-shadow:
+      8px 8px 16px var(--neu-shadow-dark),
+      -8px -8px 16px var(--neu-shadow-light);
   }
 
-  &:active:not(:disabled) {
+  .neu-raised-elevated {
+    background-color: var(--neu-surface-elevated);
+    border: 0;
+    box-shadow:
+      12px 12px 24px var(--neu-shadow-dark),
+      -10px -10px 20px var(--neu-shadow-light);
+  }
+
+  .neu-raised-sm {
+    background-color: var(--neu-surface);
+    border: 0;
+    box-shadow:
+      4px 4px 9px var(--neu-shadow-dark),
+      -4px -4px 9px var(--neu-shadow-light);
+  }
+
+  .neu-inset {
+    background-color: var(--neu-surface-inset);
+    border: 0;
+    box-shadow:
+      inset 5px 5px 10px var(--neu-shadow-dark),
+      inset -5px -5px 10px var(--neu-shadow-light);
+  }
+
+  .neu-inset-sm {
+    background-color: var(--neu-surface-inset);
+    border: 0;
+    box-shadow:
+      inset 3px 3px 6px var(--neu-shadow-dark),
+      inset -3px -3px 6px var(--neu-shadow-light);
+  }
+
+  /* Cards & tiles: extruded at rest, pops outward on hover, sinks inward on press */
+  .neu-interactive {
+    background-color: var(--neu-surface);
+    border: 0;
+    box-shadow:
+      6px 6px 13px var(--neu-shadow-dark),
+      -6px -6px 13px var(--neu-shadow-light);
+    transition:
+      box-shadow 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      background-color 200ms ease-out,
+      color 200ms ease-out,
+      transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .neu-interactive:hover:not(:disabled) {
+    background-color: var(--neu-surface-elevated);
+    box-shadow:
+      11px 11px 22px var(--neu-shadow-dark),
+      -11px -11px 22px var(--neu-shadow-light);
+    transform: translateY(-2px);
+  }
+
+  .neu-interactive:active:not(:disabled) {
     background-color: var(--neu-surface-inset);
     box-shadow:
-      inset 4px 4px 8px var(--neu-shadow-dark),
-      inset -4px -4px 8px var(--neu-shadow-light);
+      inset 5px 5px 10px var(--neu-shadow-dark),
+      inset -5px -5px 10px var(--neu-shadow-light);
+    transform: translateY(1px);
+  }
+
+  /* Tactile controls: extruded at rest, presses gently inward on hover, deeper inward on active */
+  .neu-btn {
+    background-color: var(--neu-surface);
+    border: 0;
+    box-shadow:
+      5px 5px 10px var(--neu-shadow-dark),
+      -5px -5px 10px var(--neu-shadow-light);
+    transition:
+      box-shadow 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      background-color 180ms ease-out,
+      color 180ms ease-out,
+      transform 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .neu-btn:hover:not(:disabled) {
+    background-color: var(--neu-surface-inset);
+    box-shadow:
+      inset 3px 3px 7px var(--neu-shadow-dark),
+      inset -3px -3px 7px var(--neu-shadow-light);
+  }
+
+  .neu-btn:active:not(:disabled) {
+    background-color: var(--neu-surface-inset);
+    box-shadow:
+      inset 5px 5px 10px var(--neu-shadow-dark),
+      inset -5px -5px 10px var(--neu-shadow-light);
+    transform: translateY(1px);
+  }
+
+  /* Desktop nav links: flat at rest, pops outward on hover, presses inward on click */
+  .neu-nav-link {
+    background-color: transparent;
+    border: 0;
+    transition:
+      box-shadow 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      background-color 180ms ease-out,
+      color 180ms ease-out,
+      transform 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .neu-nav-link:hover {
+    background-color: var(--neu-surface-elevated);
+    box-shadow:
+      4px 4px 9px var(--neu-shadow-dark),
+      -4px -4px 9px var(--neu-shadow-light);
+  }
+
+  .neu-nav-link:active {
+    background-color: var(--neu-surface-inset);
+    box-shadow:
+      inset 3px 3px 6px var(--neu-shadow-dark),
+      inset -3px -3px 6px var(--neu-shadow-light);
+    transform: translateY(1px);
+  }
+
+  .neu-accent-cta {
+    background-color: var(--neu-accent);
+    color: var(--neu-on-accent);
+    border: 0;
+    box-shadow:
+      6px 6px 13px var(--neu-shadow-dark),
+      -5px -5px 11px var(--neu-shadow-light);
+    transition:
+      background-color 180ms ease-out,
+      box-shadow 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .neu-accent-cta:hover:not(:disabled) {
+    background-color: var(--neu-accent-hover);
+    box-shadow:
+      9px 9px 18px var(--neu-shadow-dark),
+      -7px -7px 15px var(--neu-shadow-light);
+    transform: translateY(-2px);
+  }
+
+  .neu-accent-cta:active:not(:disabled) {
+    box-shadow:
+      inset 4px 4px 9px rgba(0, 0, 0, 0.28),
+      inset -3px -3px 7px rgba(255, 255, 255, 0.16);
     transform: translateY(1px);
   }
 }
 
-@utility neu-accent-cta {
-  background-color: var(--neu-accent);
-  color: var(--neu-on-accent);
-  border: 1px solid transparent;
-  box-shadow:
-    5px 5px 12px var(--neu-shadow-dark),
-    -4px -4px 10px var(--neu-shadow-light);
-  transition:
-    background-color 180ms ease-out,
-    box-shadow 150ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    transform 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
-
-  &:hover:not(:disabled) {
-    background-color: var(--neu-accent-hover);
+/* Modal pop-up entrance animation */
+@keyframes neu-backdrop-in {
+  from {
+    opacity: 0;
   }
-
-  &:active:not(:disabled) {
-    box-shadow:
-      inset 3px 3px 8px rgba(0, 0, 0, 0.28),
-      inset -2px -2px 6px rgba(255, 255, 255, 0.14);
-    transform: translateY(1px);
+  to {
+    opacity: 1;
   }
+}
+
+@keyframes neu-modal-pop {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.neu-backdrop-enter {
+  animation: neu-backdrop-in 180ms ease-out both;
+}
+
+.neu-modal-enter {
+  animation: neu-modal-pop 240ms cubic-bezier(0.22, 1.15, 0.36, 1) both;
 }
 
 .skip-link {

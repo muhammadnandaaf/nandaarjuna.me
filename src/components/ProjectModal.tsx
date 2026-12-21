@@ -56,7 +56,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+      className="neu-backdrop-enter fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
       style={{ backgroundColor: 'var(--neu-scrim)' }}
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
@@ -67,7 +67,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="project-modal-title"
-        className="neu-raised-elevated w-full max-w-5xl max-h-[90dvh] overflow-y-auto rounded-[26px] p-6 sm:p-8 lg:p-10 relative"
+        className="neu-modal-enter neu-raised-elevated w-full max-w-5xl max-h-[90dvh] overflow-y-auto rounded-[26px] p-6 sm:p-8 lg:p-10 relative"
       >
         <div className="flex items-start justify-between gap-4 mb-6">
           <div className="min-w-0">
@@ -87,7 +87,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Close project details"
-            className="neu-interactive min-h-11 px-3.5 rounded-[14px] inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-neu-ink shrink-0"
+            className="neu-btn min-h-11 px-3.5 rounded-[14px] inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-neu-ink shrink-0"
           >
             <CloseIcon className="size-4 shrink-0" size={16} />
             <span>Close</span>
@@ -95,7 +95,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-7 neu-inset rounded-[20px] p-3 flex items-center justify-center min-h-[220px]">
+          <div className="lg:col-span-7 neu-inset rounded-[20px] p-3 flex items-center justify-center min-h-55">
             {!imageError ? (
               <img
                 src={project.detailImage}
