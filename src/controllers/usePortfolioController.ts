@@ -14,6 +14,7 @@ export function usePortfolioController() {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('web');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [selectedCertificate, setSelectedCertificate] = useState<Certificate | null>(null);
+  const [profilePreviewOpen, setProfilePreviewOpen] = useState(false);
   const [showAllCertificates, setShowAllCertificates] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const lastTriggerRef = useRef<HTMLElement | null>(null);
@@ -33,6 +34,7 @@ export function usePortfolioController() {
     lastTriggerRef.current =
       triggerEl ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
     setSelectedCertificate(null);
+    setProfilePreviewOpen(false);
     setSelectedProject(project);
   }, []);
 
@@ -49,6 +51,7 @@ export function usePortfolioController() {
         triggerEl ??
         (document.activeElement instanceof HTMLElement ? document.activeElement : null);
       setSelectedProject(null);
+      setProfilePreviewOpen(false);
       setSelectedCertificate(certificate);
     },
     [],
@@ -56,6 +59,21 @@ export function usePortfolioController() {
 
   const closeCertificate = useCallback(() => {
     setSelectedCertificate(null);
+    window.requestAnimationFrame(() => {
+      lastTriggerRef.current?.focus();
+    });
+  }, []);
+
+  const openProfilePreview = useCallback((triggerEl?: HTMLElement | null) => {
+    lastTriggerRef.current =
+      triggerEl ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
+    setSelectedProject(null);
+    setSelectedCertificate(null);
+    setProfilePreviewOpen(true);
+  }, []);
+
+  const closeProfilePreview = useCallback(() => {
+    setProfilePreviewOpen(false);
     window.requestAnimationFrame(() => {
       lastTriggerRef.current?.focus();
     });
@@ -78,6 +96,9 @@ export function usePortfolioController() {
     selectedCertificate,
     openCertificate,
     closeCertificate,
+    profilePreviewOpen,
+    openProfilePreview,
+    closeProfilePreview,
     visibleCertificates,
     totalCertificates: certificatesData.length,
     hasMoreCertificates: certificatesData.length > INITIAL_CERTIFICATES,

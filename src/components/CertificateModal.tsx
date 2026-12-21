@@ -66,9 +66,9 @@ export function CertificateModal({ certificate, onClose }: CertificateModalProps
         role="dialog"
         aria-modal="true"
         aria-labelledby="certificate-modal-title"
-        className="neu-modal-enter neu-raised-elevated w-full max-w-5xl max-h-[92dvh] flex flex-col rounded-[26px] p-5 sm:p-7 lg:p-8"
+        className="neu-modal-enter neu-raised-elevated w-full max-w-6xl h-[92dvh] max-h-[900px] flex flex-col overflow-hidden rounded-[26px] p-4 sm:p-6"
       >
-        <div className="flex items-start justify-between gap-4 mb-5 shrink-0">
+        <div className="flex items-start justify-between gap-4 mb-4 shrink-0">
           <div className="min-w-0">
             <p className="font-display font-semibold text-xs sm:text-sm text-neu-accent mb-1">
               {certificate.issuer} · {certificate.issueDate}
@@ -93,17 +93,17 @@ export function CertificateModal({ certificate, onClose }: CertificateModalProps
           </button>
         </div>
 
-        <div className="neu-inset rounded-[18px] p-2.5 flex-1 min-h-72 h-[64dvh] sm:h-[68dvh]">
+        <div className="neu-inset rounded-[18px] p-2 flex-1 min-h-0">
           <iframe
-            src={`${encodedPdfPath}#view=FitH`}
+            src={`${encodedPdfPath}#page=1&view=Fit&navpanes=0&toolbar=0`}
             title={`${certificate.title} PDF preview`}
-            width={960}
-            height={640}
-            className="w-full h-full rounded-[12px] bg-white border-0"
+            width={1120}
+            height={720}
+            className="w-full h-full block rounded-[12px] bg-white border-0"
           />
         </div>
 
-        <div className="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
+        <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
           <p className="text-xs text-neu-muted">
             If the PDF preview does not display in your browser, open or download the file directly.
           </p>

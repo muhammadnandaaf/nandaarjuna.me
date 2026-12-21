@@ -98,7 +98,7 @@ export function ProjectGallery({
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
           <div className="min-w-0">
             <p className="font-display font-semibold text-sm text-neu-accent mb-2">
-              Selected Work
+              Selected Project
             </p>
             <h2
               id="projects-heading"
@@ -129,17 +129,15 @@ export function ProjectGallery({
                   tabIndex={isSelected ? 0 : -1}
                   onClick={() => onSelectCategory(category.id)}
                   onKeyDown={(event) => handleTabKeyDown(event, index)}
-                  className={`min-h-11 px-4 sm:px-5 rounded-[12px] font-display font-semibold text-sm inline-flex items-center gap-2 transition-all ${
-                    isSelected
+                  className={`min-h-11 px-4 sm:px-5 rounded-[12px] font-display font-semibold text-sm inline-flex items-center gap-2 transition-all ${isSelected
                       ? 'neu-raised-sm text-neu-accent'
                       : 'text-neu-secondary hover:text-neu-ink'
-                  }`}
+                    }`}
                 >
                   <span>{category.label}</span>
                   <span
-                    className={`text-xs font-semibold px-2 py-0.5 rounded-[8px] ${
-                      isSelected ? 'neu-inset-sm text-neu-accent' : 'text-neu-muted'
-                    }`}
+                    className={`text-xs font-semibold px-2 py-0.5 rounded-[8px] ${isSelected ? 'neu-inset-sm text-neu-accent' : 'text-neu-muted'
+                      }`}
                   >
                     {categoryCounts[category.id]}
                   </span>

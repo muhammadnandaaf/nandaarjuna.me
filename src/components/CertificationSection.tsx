@@ -20,20 +20,18 @@ function IssuerLogo({ src, issuer }: { src: string; issuer: string }) {
     .join('');
 
   return (
-    <div className="neu-inset-sm size-14 rounded-[14px] p-2 flex items-center justify-center shrink-0">
+    <div className="neu-inset-sm h-14 w-24 rounded-[14px] px-2.5 py-2 flex items-center justify-center shrink-0">
       {!failed ? (
-        <span className="w-full h-full rounded-[8px] bg-neu-icon-plate flex items-center justify-center p-1">
-          <img
-            src={src}
-            alt={`${issuer} logo`}
-            width={40}
-            height={40}
-            loading="lazy"
-            decoding="async"
-            onError={() => setFailed(true)}
-            className="w-full h-full object-contain"
-          />
-        </span>
+        <img
+          src={src}
+          alt={`${issuer} logo`}
+          width={80}
+          height={40}
+          loading="lazy"
+          decoding="async"
+          onError={() => setFailed(true)}
+          className="w-full h-full object-contain"
+        />
       ) : (
         <span className="font-display font-bold text-sm text-neu-accent" aria-hidden="true">
           {initials}

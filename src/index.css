@@ -16,6 +16,8 @@
   --neu-shadow-dark: #BFC9D7;
   --neu-scrim: rgba(15, 27, 45, 0.58);
   --neu-icon-plate: #F4F7FB;
+  --neu-portrait-vignette: rgba(15, 27, 45, 0.14);
+  --neu-portrait-filter: brightness(0.98) contrast(0.95) saturate(0.95);
 }
 
 [data-theme="dark"] {
@@ -33,6 +35,8 @@
   --neu-shadow-dark: #0E131C;
   --neu-scrim: rgba(7, 10, 16, 0.78);
   --neu-icon-plate: #E6EBF2;
+  --neu-portrait-vignette: rgba(14, 19, 28, 0.42);
+  --neu-portrait-filter: brightness(0.88) contrast(0.94) saturate(0.92);
 }
 
 @theme inline {
@@ -257,6 +261,20 @@
       inset 4px 4px 9px rgba(0, 0, 0, 0.28),
       inset -3px -3px 7px rgba(255, 255, 255, 0.16);
     transform: translateY(1px);
+  }
+
+  .neu-portrait-img {
+    filter: var(--neu-portrait-filter);
+    transition: filter 220ms ease-out, transform 220ms ease-out;
+  }
+
+  .group:hover .neu-portrait-img {
+    filter: brightness(0.96) contrast(0.98) saturate(0.98);
+    transform: scale(1.015);
+  }
+
+  .neu-portrait-vignette {
+    box-shadow: inset 0 0 26px var(--neu-portrait-vignette);
   }
 }
 

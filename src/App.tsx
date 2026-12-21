@@ -3,6 +3,7 @@ import { CertificationSection } from './components/CertificationSection';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
+import { ProfileModal } from './components/ProfileModal';
 import { ProjectGallery } from './components/ProjectGallery';
 import { ProjectModal } from './components/ProjectModal';
 import { usePortfolioController } from './controllers/usePortfolioController';
@@ -30,7 +31,7 @@ export default function App() {
       />
 
       <main id="main-content" tabIndex={-1}>
-        <Hero profile={portfolio.profile} />
+        <Hero profile={portfolio.profile} onPreviewAvatar={portfolio.openProfilePreview} />
 
         <ProjectGallery
           categories={portfolio.categories}
@@ -52,6 +53,13 @@ export default function App() {
       </main>
 
       <Footer profile={portfolio.profile} />
+
+      {portfolio.profilePreviewOpen && (
+        <ProfileModal
+          profile={portfolio.profile}
+          onClose={portfolio.closeProfilePreview}
+        />
+      )}
 
       {portfolio.selectedProject && (
         <ProjectModal

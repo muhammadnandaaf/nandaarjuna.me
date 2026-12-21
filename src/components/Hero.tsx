@@ -4,9 +4,10 @@ import { MailIcon } from './Icons';
 
 interface HeroProps {
   profile: Profile;
+  onPreviewAvatar: (triggerEl: HTMLElement) => void;
 }
 
-export function Hero({ profile }: HeroProps) {
+export function Hero({ profile, onPreviewAvatar }: HeroProps) {
   const [imageError, setImageError] = useState(false);
 
   return (
@@ -51,22 +52,33 @@ export function Hero({ profile }: HeroProps) {
         </div>
 
         <div className="md:col-span-5 flex justify-center md:justify-end">
-          <div className="neu-raised rounded-[20px] p-4 sm:p-5 w-full max-w-80 sm:max-w-[350px]">
-            <div className="neu-inset rounded-[14px] p-2 overflow-hidden aspect-4/5 flex items-center justify-center">
+          <button
+            type="button"
+            onClick={(event) => onPreviewAvatar(event.currentTarget)}
+            aria-label={`Preview portrait of ${profile.fullName}`}
+            className="group neu-interactive rounded-[24px] p-4 sm:p-5 w-full max-w-80 sm:max-w-[350px] text-left"
+          >
+            <div className="neu-inset rounded-[18px] p-2 overflow-hidden aspect-4/5 relative flex items-center justify-center">
               {!imageError ? (
-                <img
-                  src={profile.avatarUrl}
-                  alt={profile.avatarAlt}
-                  width={360}
-                  height={450}
-                  fetchPriority="high"
-                  decoding="async"
-                  onError={() => setImageError(true)}
-                  className="w-full h-full object-cover rounded-[10px]"
-                />
+                <>
+                  <img
+                    src={profile.avatarUrl}
+                    alt={profile.avatarAlt}
+                    width={360}
+                    height={450}
+                    fetchPriority="high"
+                    decoding="async"
+                    onError={() => setImageError(true)}
+                    className="neu-portrait-img w-full h-full object-cover object-top rounded-[14px]"
+                  />
+                  <span
+                    className="neu-portrait-vignette pointer-events-none absolute inset-2 rounded-[14px]"
+                    aria-hidden="true"
+                  />
+                </>
               ) : (
                 <div
-                  className="w-full h-full rounded-[10px] flex flex-col items-center justify-center gap-2 text-center px-4"
+                  className="w-full h-full rounded-[14px] flex flex-col items-center justify-center gap-2 text-center px-4"
                   role="img"
                   aria-label={profile.avatarAlt}
                 >
@@ -77,7 +89,10 @@ export function Hero({ profile }: HeroProps) {
                 </div>
               )}
             </div>
-          </div>
+            <span className="mt-3 block text-center text-xs font-medium text-neu-muted group-hover:text-neu-accent transition-colors">
+              Click photo to preview
+            </span>
+          </button>
         </div>
       </div>
     </section>
