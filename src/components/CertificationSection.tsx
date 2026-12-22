@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import type { Certificate } from '../models/certificate';
 import { ChevronLeftIcon, ChevronRightIcon, PauseIcon, PlayIcon } from './Icons';
 
@@ -10,6 +10,7 @@ interface CertificationSectionProps {
 
 const AUTO_SCROLL_PX_PER_SEC = 42;
 const STEP_FALLBACK_PX = 360;
+const DRAG_CLICK_GUARD_PX = 6;
 
 function readReducedMotion(): boolean {
   if (typeof window === 'undefined') return false;
@@ -35,6 +36,7 @@ function IssuerLogo({ src, issuer }: { src: string; issuer: string }) {
           height={40}
           loading="lazy"
           decoding="async"
+          draggable={false}
           onError={() => setFailed(true)}
           className="w-full h-full object-contain"
         />
@@ -96,11 +98,15 @@ export function CertificationSection({
   const programmaticScrollRef = useRef(false);
   const steppingTimerRef = useRef<number | null>(null);
   const isSteppingRef = useRef(false);
+  const dragStartXRef = useRef<number | null>(null);
+  const dragStartScrollRef = useRef(0);
+  const didDragRef = useRef(false);
 
   const [isPaused, setIsPaused] = useState(readReducedMotion);
   const [isHovered, setIsHovered] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
   const [isTouching, setIsTouching] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -110,6 +116,32 @@ export function CertificationSection({
     mediaQuery.addEventListener('change', handleChange);
     return () => mediaQuery.removeEventListener('change', handleChange);
   }, []);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track || certificates.length <= 1) return;
+
+    const handleWheel = (event: WheelEvent) => {
+      const loopWidth = firstSetRef.current?.offsetWidth ?? 0;
+      if (loopWidth <= 0) return;
+
+      const delta =
+        Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+      if (delta === 0) return;
+
+      event.preventDefault();
+      let next = track.scrollLeft + delta;
+      while (next < 0) next += loopWidth;
+      while (next >= loopWidth) next -= loopWidth;
+
+      programmaticScrollRef.current = true;
+      track.scrollLeft = next;
+      offsetRef.current = next;
+    };
+
+    track.addEventListener('wheel', handleWheel, { passive: false });
+    return () => track.removeEventListener('wheel', handleWheel);
+  }, [certificates.length]);
 
   useEffect(() => {
     return () => {
@@ -125,6 +157,7 @@ export function CertificationSection({
     !isHovered &&
     !isFocused &&
     !isTouching &&
+    !isDragging &&
     !isModalOpen;
 
   useEffect(() => {
@@ -206,6 +239,49 @@ export function CertificationSection({
     }, 450);
   };
 
+  const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== 'mouse' || event.button !== 0 || certificates.length <= 1) return;
+    const track = trackRef.current;
+    if (!track) return;
+    dragStartXRef.current = event.clientX;
+    dragStartScrollRef.current = track.scrollLeft;
+    didDragRef.current = false;
+    setIsDragging(true);
+  };
+
+  const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    if (dragStartXRef.current === null) return;
+    const track = trackRef.current;
+    const loopWidth = firstSetRef.current?.offsetWidth ?? 0;
+    if (!track || loopWidth <= 0) return;
+
+    const deltaX = event.clientX - dragStartXRef.current;
+    if (Math.abs(deltaX) > DRAG_CLICK_GUARD_PX) {
+      didDragRef.current = true;
+    }
+
+    let next = dragStartScrollRef.current - deltaX;
+    while (next < 0) next += loopWidth;
+    while (next >= loopWidth) next -= loopWidth;
+
+    programmaticScrollRef.current = true;
+    track.scrollLeft = next;
+    offsetRef.current = next;
+  };
+
+  const handlePointerEnd = () => {
+    dragStartXRef.current = null;
+    setIsDragging(false);
+  };
+
+  const handleCardSelect = (cert: Certificate, triggerEl: HTMLElement) => {
+    if (didDragRef.current) {
+      didDragRef.current = false;
+      return;
+    }
+    onSelectCertificate(cert, triggerEl);
+  };
+
   return (
     <section
       id="certifications"
@@ -226,7 +302,7 @@ export function CertificationSection({
               Certifications
             </h2>
             <p className="text-sm text-neu-muted mt-1.5">
-              {certificates.length} PDF certificates · click any card to preview
+              {certificates.length} PDF certificates · scroll, drag, or click any card to preview
             </p>
           </div>
 
@@ -289,25 +365,34 @@ export function CertificationSection({
             <div
               ref={trackRef}
               onMouseEnter={() => setIsHovered(true)}
-              onMouseLeave={() => setIsHovered(false)}
+              onMouseLeave={() => {
+                setIsHovered(false);
+                handlePointerEnd();
+              }}
               onFocus={() => setIsFocused(true)}
               onBlur={(event) => {
                 if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
                   setIsFocused(false);
                 }
               }}
+              onPointerDown={handlePointerDown}
+              onPointerMove={handlePointerMove}
+              onPointerUp={handlePointerEnd}
+              onPointerCancel={handlePointerEnd}
               onTouchStart={() => setIsTouching(true)}
               onTouchEnd={() => setIsTouching(false)}
               onTouchCancel={() => setIsTouching(false)}
               onScroll={handleScroll}
-              className="flex overflow-x-auto scrollbar-hide py-6 px-5 sm:px-3"
+              className={`flex overflow-x-auto scrollbar-hide py-6 px-5 sm:px-3 select-none ${
+                certificates.length > 1 ? (isDragging ? 'cursor-grabbing' : 'cursor-grab') : ''
+              }`}
             >
               <div ref={firstSetRef} className="flex shrink-0 gap-5 sm:gap-6 pr-5 sm:pr-6">
                 {certificates.map((cert) => (
                   <CertificateCard
                     key={`primary-${cert.id}`}
                     cert={cert}
-                    onSelect={onSelectCertificate}
+                    onSelect={handleCardSelect}
                   />
                 ))}
               </div>
@@ -318,7 +403,7 @@ export function CertificationSection({
                     <CertificateCard
                       key={`clone-${cert.id}`}
                       cert={cert}
-                      onSelect={onSelectCertificate}
+                      onSelect={handleCardSelect}
                       isClone
                     />
                   ))}
