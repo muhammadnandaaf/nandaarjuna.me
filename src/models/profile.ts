@@ -40,6 +40,7 @@ export const profileData: Profile = {
   copyrightYear: 2026,
   navItems: [
     { label: 'About', href: '#about' },
+    { label: 'Experience', href: '#experience' },
     { label: 'Projects', href: '#projects' },
     { label: 'Certifications', href: '#certifications' },
     { label: 'Contact', href: '#contact' },

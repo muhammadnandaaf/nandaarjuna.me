@@ -177,15 +177,35 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               </div>
             </div>
 
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="neu-accent-cta min-h-12 px-6 py-3 rounded-[14px] inline-flex items-center justify-center gap-2.5 font-display font-semibold text-sm sm:text-base mt-2"
-            >
-              <span>View Source on GitHub</span>
-              <ExternalLinkIcon className="size-4 shrink-0" size={16} />
-            </a>
+            {(project.websiteUrl || project.githubUrl) && (
+              <div className="flex flex-wrap gap-3 mt-2">
+                {project.websiteUrl && (
+                  <a
+                    href={project.websiteUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="neu-accent-cta flex-1 min-h-12 px-6 py-3 rounded-[14px] inline-flex items-center justify-center gap-2.5 font-display font-semibold text-sm sm:text-base"
+                  >
+                    <span>Visit Website</span>
+                    <ExternalLinkIcon className="size-4 shrink-0" size={16} />
+                  </a>
+                )}
+
+                {project.githubUrl && (
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${
+                      project.websiteUrl ? 'neu-btn text-neu-ink' : 'neu-accent-cta'
+                    } flex-1 min-h-12 px-6 py-3 rounded-[14px] inline-flex items-center justify-center gap-2.5 font-display font-semibold text-sm sm:text-base`}
+                  >
+                    <span>View Source on GitHub</span>
+                    <ExternalLinkIcon className="size-4 shrink-0" size={16} />
+                  </a>
+                )}
+              </div>
+            )}
           </div>
         </div>
       </div>

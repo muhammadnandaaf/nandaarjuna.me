@@ -1,16 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
-import type { Profile } from '../models/profile';
+import type { ImagePreview } from '../controllers/usePortfolioController';
 import { CloseIcon } from './Icons';
 
 interface ProfileModalProps {
-  profile: Profile;
+  image: ImagePreview;
   onClose: () => void;
 }
 
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
 
-export function ProfileModal({ profile, onClose }: ProfileModalProps) {
+export function ProfileModal({ image, onClose }: ProfileModalProps) {
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const [imageError, setImageError] = useState(false);
@@ -65,19 +65,19 @@ export function ProfileModal({ profile, onClose }: ProfileModalProps) {
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
-        aria-labelledby="profile-modal-title"
-        className="neu-modal-enter neu-raised-elevated w-full max-w-xl max-h-[92dvh] flex flex-col overflow-hidden rounded-[26px] p-5 sm:p-6"
+        aria-labelledby="image-modal-title"
+        className="neu-modal-enter neu-raised-elevated w-full max-w-3xl max-h-[92dvh] flex flex-col overflow-hidden rounded-[26px] p-5 sm:p-6"
       >
         <div className="flex items-start justify-between gap-4 mb-4 shrink-0">
           <div className="min-w-0">
             <p className="font-display font-semibold text-xs sm:text-sm text-neu-accent mb-0.5">
-              {profile.role}
+              {image.subtitle}
             </p>
             <h2
-              id="profile-modal-title"
+              id="image-modal-title"
               className="font-display font-bold text-xl sm:text-2xl leading-tight text-neu-ink"
             >
-              {profile.fullName}
+              {image.title}
             </h2>
           </div>
 
@@ -85,7 +85,7 @@ export function ProfileModal({ profile, onClose }: ProfileModalProps) {
             ref={closeButtonRef}
             type="button"
             onClick={onClose}
-            aria-label="Close profile photo preview"
+            aria-label="Close photo preview"
             className="neu-btn min-h-11 px-3.5 rounded-[14px] inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-neu-ink shrink-0"
           >
             <CloseIcon className="size-4 shrink-0" size={16} />
@@ -96,10 +96,10 @@ export function ProfileModal({ profile, onClose }: ProfileModalProps) {
         <div className="neu-inset rounded-[18px] p-2.5 flex items-center justify-center overflow-hidden">
           {!imageError ? (
             <img
-              src={profile.avatarUrl}
-              alt={profile.avatarAlt}
-              width={640}
-              height={800}
+              src={image.src}
+              alt={image.alt}
+              width={960}
+              height={720}
               decoding="async"
               onError={() => setImageError(true)}
               className="w-full h-auto max-h-[72dvh] object-contain rounded-[14px]"
@@ -108,12 +108,14 @@ export function ProfileModal({ profile, onClose }: ProfileModalProps) {
             <div
               className="py-20 px-6 flex flex-col items-center justify-center gap-2 text-center"
               role="img"
-              aria-label={profile.avatarAlt}
+              aria-label={image.alt}
             >
-              <span className="font-display font-bold text-5xl text-neu-accent">
-                {profile.initials}
-              </span>
-              <span className="text-sm text-neu-muted">Profile photo unavailable</span>
+              {image.fallbackInitials && (
+                <span className="font-display font-bold text-5xl text-neu-accent">
+                  {image.fallbackInitials}
+                </span>
+              )}
+              <span className="text-sm text-neu-muted">Photo unavailable</span>
             </div>
           )}
         </div>
@@ -121,4 +123,3 @@ export function ProfileModal({ profile, onClose }: ProfileModalProps) {
     </div>
   );
 }
-

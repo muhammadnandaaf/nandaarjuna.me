@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
 import { certificatesData, type Certificate } from '../models/certificate';
+import { workExperiencesData } from '../models/experience';
 import { profileData } from '../models/profile';
 import {
   PROJECT_CATEGORIES,
@@ -8,14 +9,19 @@ import {
   type ProjectCategory,
 } from '../models/project';
 
-const INITIAL_CERTIFICATES = 6;
+export interface ImagePreview {
+  src: string;
+  alt: string;
+  title: string;
+  subtitle: string;
+  fallbackInitials?: string;
+}
 
 export function usePortfolioController() {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('web');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [selectedCertificate, setSelectedCertificate] = useState<Certificate | null>(null);
-  const [profilePreviewOpen, setProfilePreviewOpen] = useState(false);
-  const [showAllCertificates, setShowAllCertificates] = useState(false);
+  const [previewImage, setPreviewImage] = useState<ImagePreview | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const lastTriggerRef = useRef<HTMLElement | null>(null);
 
@@ -26,15 +32,11 @@ export function usePortfolioController() {
     data: projectsData.filter((project) => project.category === 'data').length,
   };
 
-  const visibleCertificates = showAllCertificates
-    ? certificatesData
-    : certificatesData.slice(0, INITIAL_CERTIFICATES);
-
   const openProject = useCallback((project: Project, triggerEl?: HTMLElement | null) => {
     lastTriggerRef.current =
       triggerEl ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
     setSelectedCertificate(null);
-    setProfilePreviewOpen(false);
+    setPreviewImage(null);
     setSelectedProject(project);
   }, []);
 
@@ -51,7 +53,7 @@ export function usePortfolioController() {
         triggerEl ??
         (document.activeElement instanceof HTMLElement ? document.activeElement : null);
       setSelectedProject(null);
-      setProfilePreviewOpen(false);
+      setPreviewImage(null);
       setSelectedCertificate(certificate);
     },
     [],
@@ -64,27 +66,27 @@ export function usePortfolioController() {
     });
   }, []);
 
-  const openProfilePreview = useCallback((triggerEl?: HTMLElement | null) => {
+  const openImagePreview = useCallback((image: ImagePreview, triggerEl?: HTMLElement | null) => {
     lastTriggerRef.current =
       triggerEl ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
     setSelectedProject(null);
     setSelectedCertificate(null);
-    setProfilePreviewOpen(true);
+    setPreviewImage(image);
   }, []);
 
-  const closeProfilePreview = useCallback(() => {
-    setProfilePreviewOpen(false);
+  const closeImagePreview = useCallback(() => {
+    setPreviewImage(null);
     window.requestAnimationFrame(() => {
       lastTriggerRef.current?.focus();
     });
   }, []);
 
-  const toggleCertificates = useCallback(() => setShowAllCertificates((prev) => !prev), []);
   const toggleMobileMenu = useCallback(() => setMobileMenuOpen((prev) => !prev), []);
   const closeMobileMenu = useCallback(() => setMobileMenuOpen(false), []);
 
   return {
     profile: profileData,
+    workExperiences: workExperiencesData,
     categories: PROJECT_CATEGORIES,
     activeCategory,
     setActiveCategory,
@@ -96,14 +98,10 @@ export function usePortfolioController() {
     selectedCertificate,
     openCertificate,
     closeCertificate,
-    profilePreviewOpen,
-    openProfilePreview,
-    closeProfilePreview,
-    visibleCertificates,
-    totalCertificates: certificatesData.length,
-    hasMoreCertificates: certificatesData.length > INITIAL_CERTIFICATES,
-    showAllCertificates,
-    toggleCertificates,
+    previewImage,
+    openImagePreview,
+    closeImagePreview,
+    certificates: certificatesData,
     mobileMenuOpen,
     toggleMobileMenu,
     closeMobileMenu,

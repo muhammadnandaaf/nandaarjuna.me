@@ -6,6 +6,7 @@ import { Navbar } from './components/Navbar';
 import { ProfileModal } from './components/ProfileModal';
 import { ProjectGallery } from './components/ProjectGallery';
 import { ProjectModal } from './components/ProjectModal';
+import { WorkExperience } from './components/WorkExperience';
 import { usePortfolioController } from './controllers/usePortfolioController';
 import { useThemeController } from './controllers/useThemeController';
 
@@ -31,7 +32,26 @@ export default function App() {
       />
 
       <main id="main-content" tabIndex={-1}>
-        <Hero profile={portfolio.profile} onPreviewAvatar={portfolio.openProfilePreview} />
+        <Hero
+          profile={portfolio.profile}
+          onPreviewAvatar={(triggerEl) =>
+            portfolio.openImagePreview(
+              {
+                src: portfolio.profile.avatarUrl,
+                alt: portfolio.profile.avatarAlt,
+                title: portfolio.profile.fullName,
+                subtitle: portfolio.profile.role,
+                fallbackInitials: portfolio.profile.initials,
+              },
+              triggerEl,
+            )
+          }
+        />
+
+        <WorkExperience
+          experiences={portfolio.workExperiences}
+          onPreviewPhoto={portfolio.openImagePreview}
+        />
 
         <ProjectGallery
           categories={portfolio.categories}
@@ -43,21 +63,19 @@ export default function App() {
         />
 
         <CertificationSection
-          certificates={portfolio.visibleCertificates}
-          totalCount={portfolio.totalCertificates}
-          hasMore={portfolio.hasMoreCertificates}
-          showAll={portfolio.showAllCertificates}
-          onToggleShowAll={portfolio.toggleCertificates}
+          certificates={portfolio.certificates}
           onSelectCertificate={portfolio.openCertificate}
+          isModalOpen={portfolio.selectedCertificate !== null}
         />
       </main>
 
       <Footer profile={portfolio.profile} />
 
-      {portfolio.profilePreviewOpen && (
+      {portfolio.previewImage && (
         <ProfileModal
-          profile={portfolio.profile}
-          onClose={portfolio.closeProfilePreview}
+          key={portfolio.previewImage.src}
+          image={portfolio.previewImage}
+          onClose={portfolio.closeImagePreview}
         />
       )}
 

@@ -10,7 +10,8 @@ export interface Project {
   imageUrl: string;
   detailImage: string;
   features: string[];
-  githubUrl: string;
+  websiteUrl?: string;
+  githubUrl?: string;
 }
 
 export const PROJECT_CATEGORIES: readonly { id: ProjectCategory; label: string }[] = [
@@ -47,6 +48,13 @@ const TECH_ICON_SLUGS: Readonly<Record<string, string>> = {
   'react + vite': 'vite',
   'tailwind css': 'tailwindcss',
   laravel: 'laravel',
+  'laravel reverb': 'laravel',
+  'codeigniter 3': 'codeigniter',
+  'vue.js 3': 'vuedotjs',
+  'inertia.js': 'inertia',
+  apache: 'apache',
+  'telegram bot api': 'telegram',
+  ubuntu: 'ubuntu',
 };
 
 export function getTechLogoUrl(tech: string): string {
@@ -57,6 +65,87 @@ export function getTechLogoUrl(tech: string): string {
 
 export const projectsData: readonly Project[] = [
   {
+    id: 11,
+    category: 'web',
+    title: 'GA-MS (Management System)',
+    subtitle: 'Enterprise Asset Lifecycle Platform',
+    description:
+      'Architected an enterprise asset lifecycle platform featuring QR Code tracking with UUIDv4, multi-tier approval workflows via signed URLs, monthly KPI asset classification recaps, and real-time WebSocket alerts using Laravel Reverb and Vue.js 3.',
+    techStack: ['Laravel', 'Vue.js 3', 'Inertia.js', 'Tailwind CSS', 'MySQL', 'Laravel Reverb'],
+    imageUrl: '/nandaarjuna.me/project_section/menumbar_kaltim/gams-mk1.png',
+    detailImage: '/nandaarjuna.me/project_section/menumbar_kaltim/gams-mk2.png',
+    features: [
+      'UUIDv4 QR Code Asset & Vehicle Tracking',
+      'Multi-tier Approval Workflows via Signed URLs',
+      'Real-time WebSocket Alerts with Laravel Reverb',
+      'Monthly Asset Classification KPI Recap & Excel/PDF Export',
+    ],
+    websiteUrl: 'https://gams-mk.menumbarkaltim.com/',
+  },
+  {
+    id: 12,
+    category: 'web',
+    title: 'HSE-MK (K3LH Digital Portal)',
+    subtitle: 'PT. Menumbar Kaltim · VILT Stack Monolith',
+    description:
+      'A Laravel 12 (PHP 8.4) and Vue 3 + Inertia.js digital portal for HSE department operations, integrating MySQL with Axweb2 authentication fallback, Laravel Reverb real-time updates, K3LH attachment storage, and domain-organized Blade PDF reporting on Ubuntu/Apache.',
+    techStack: [
+      'Laravel',
+      'Vue.js 3',
+      'Inertia.js',
+      'Tailwind CSS',
+      'MySQL',
+      'Laravel Reverb',
+      'Apache',
+      'Ubuntu',
+    ],
+    imageUrl: '/nandaarjuna.me/project_section/menumbar_kaltim/hse-mk.png',
+    detailImage: '/nandaarjuna.me/project_section/menumbar_kaltim/hse-mk.png',
+    features: [
+      'Domain-organized VILT Architecture (Auth, SPL, Investigation)',
+      'MySQL Eloquent ORM with Axweb2 Integration & Fallback',
+      'Real-time Reverb WebSocket & Supervisor Queue Workers',
+      'K3LH File Storage & Dedicated Blade PDF Print Templates',
+      'Ubuntu + Apache Reverse Proxy & Certbot SSL Deployment',
+    ],
+    websiteUrl: 'https://hse-mk.menumbarkaltim.com/login',
+  },
+  {
+    id: 13,
+    category: 'web',
+    title: 'E-File (Workforce Management)',
+    subtitle: 'Enterprise HR & Attendance System',
+    description:
+      'Digitized complex HR workflows, including employee attendance, leave applications, overtime permits, business travel orders, and compensatory holiday tracking using Laravel 7 and CodeIgniter 3.',
+    techStack: ['Laravel', 'CodeIgniter 3', 'JavaScript (ES6+)', 'MySQL', 'Apache'],
+    imageUrl: '/nandaarjuna.me/project_section/menumbar_kaltim/efile.png',
+    detailImage: '/nandaarjuna.me/project_section/menumbar_kaltim/efile.png',
+    features: [
+      'Attendance, Leave & Overtime Request Workflows',
+      'PKWT, Leave & Compensatory Holiday Balance Monitoring',
+      'Department SOP, Business Process & Individual KPI Portal',
+      'Integrated Corporate Calendar & Company Announcements',
+    ],
+    websiteUrl: 'https://efile.menumbarkaltim.com/app',
+  },
+  {
+    id: 14,
+    category: 'web',
+    title: 'Automated Notification System',
+    subtitle: 'Real-Time Telegram Approval Bot',
+    description:
+      'Developed an automated Telegram bot using Python to streamline real-time document approval notifications for corporate HR workflows, backed by a searchable delivery log monitor.',
+    techStack: ['Python', 'Telegram Bot API', 'MySQL'],
+    imageUrl: '/nandaarjuna.me/project_section/menumbar_kaltim/tlbot-log.png',
+    detailImage: '/nandaarjuna.me/project_section/menumbar_kaltim/tlbot-log.png',
+    features: [
+      'Real-time Approval Alerts via Python Telegram Bot',
+      'Automated E-File Leave, Overtime & Permit Notifications',
+      'Web Log Console for Delivery Status & Message Auditing',
+    ],
+    websiteUrl: 'https://tl-bot.menumbarkaltim.com/logs',
+  },
+  {
     id: 1,
     category: 'web',
     title: 'Overtime Management System (SPL)',
@@ -64,8 +153,8 @@ export const projectsData: readonly Project[] = [
     description:
       'A corporate workflow application designed to streamline overtime requests with hierarchical approvals and automated hour calculation.',
     techStack: ['Laravel', 'React.js', 'MySQL', 'Tailwind CSS'],
-    imageUrl: '/nandaarjuna.me/spl-preview.png',
-    detailImage: '/nandaarjuna.me/hr-verif.png',
+    imageUrl: '/nandaarjuna.me/project_section/overtime/spl-preview.png',
+    detailImage: '/nandaarjuna.me/project_section/overtime/hr-verif.png',
     features: ['Hierarchical Approval', 'Auto-Calculation', 'PDF Generation'],
     githubUrl: 'https://github.com/muhammadnandaaf/OvertimeSystem',
   },
@@ -77,8 +166,8 @@ export const projectsData: readonly Project[] = [
     description:
       'AgroLens-LaskarAI is an agriculture platform that diagnoses rice leaf diseases through image classification and provides local-language explanations and treatments using a fine-tuned IndoGPT model.',
     techStack: ['TensorFlow', 'Hugging Face', 'OpenCV', 'FastAPI', 'React + Vite', 'Tailwind CSS'],
-    imageUrl: '/nandaarjuna.me/agrolens.png',
-    detailImage: '/nandaarjuna.me/agrolens2.png',
+    imageUrl: '/nandaarjuna.me/project_section/agrolens/agrolens.png',
+    detailImage: '/nandaarjuna.me/project_section/agrolens/agrolens2.png',
     features: [
       'Rice Leaf Disease Detection',
       'Fine-tuned IndoGPT LLM Chatbot',
@@ -101,8 +190,8 @@ export const projectsData: readonly Project[] = [
       'Bootstrap 5',
       'SweetAlert2',
     ],
-    imageUrl: '/nandaarjuna.me/book-cover.png',
-    detailImage: '/nandaarjuna.me/book-detail2.png',
+    imageUrl: '/nandaarjuna.me/project_section/odoo_court/book-cover.png',
+    detailImage: '/nandaarjuna.me/project_section/odoo_court/book-detail2.png',
     features: [
       'Real-time Public Booking Portal',
       'Dynamic Session-based Pricing Logic',
@@ -120,8 +209,8 @@ export const projectsData: readonly Project[] = [
     description:
       'AgroLens-LaskarAI is an agriculture platform that diagnoses rice leaf diseases through image classification and provides local-language explanations and treatments using a fine-tuned IndoGPT model.',
     techStack: ['TensorFlow', 'Hugging Face', 'OpenCV', 'FastAPI', 'React + Vite', 'Tailwind CSS'],
-    imageUrl: '/nandaarjuna.me/agrolens.png',
-    detailImage: '/nandaarjuna.me/agrolens2.png',
+    imageUrl: '/nandaarjuna.me/project_section/agrolens/agrolens.png',
+    detailImage: '/nandaarjuna.me/project_section/agrolens/agrolens2.png',
     features: [
       'Rice Leaf Disease Detection',
       'Fine-tuned IndoGPT LLM Chatbot',
@@ -137,8 +226,9 @@ export const projectsData: readonly Project[] = [
     description:
       'Developed a Random Forest model to predict employee turnover and identify key attrition drivers. Insights were delivered through an interactive dashboard to support HR retention strategies.',
     techStack: ['Python', 'NumPy', 'Pandas', 'TensorFlow', 'Metabase'],
-    imageUrl: '/nandaarjuna.me/attrition-cover.png',
-    detailImage: '/nandaarjuna.me/attrition-detail.png',
+    imageUrl: '/nandaarjuna.me/project_section/dicoding_certification/attrition/attrition-cover.png',
+    detailImage:
+      '/nandaarjuna.me/project_section/dicoding_certification/attrition/attrition-detail.png',
     features: ['Data Cleaning', 'Model Training', 'Visualization'],
     githubUrl: 'https://github.com/muhammadnandaaf/Attrition-Analysis',
   },
@@ -150,8 +240,9 @@ export const projectsData: readonly Project[] = [
     description:
       'Developed a machine learning system to predict student dropout risk using a Random Forest model, analyzing academic, demographic, and socioeconomic factors. Delivered insights through an interactive dashboard to support early intervention and improve student retention.',
     techStack: ['Python', 'Scikit-learn', 'Pandas', 'NumPy', 'Docker', 'Metabase', 'Streamlit'],
-    imageUrl: '/nandaarjuna.me/student-cover.png',
-    detailImage: '/nandaarjuna.me/student-detail.png',
+    imageUrl: '/nandaarjuna.me/project_section/dicoding_certification/student/student-cover.png',
+    detailImage:
+      '/nandaarjuna.me/project_section/dicoding_certification/student/student-detail.png',
     features: [
       'Data Pipeline',
       'Dimensionality Reduction',
@@ -169,8 +260,10 @@ export const projectsData: readonly Project[] = [
     description:
       'A natural language processing project analyzing user reviews from the Google Play Store to classify sentiment into positive, negative, and neutral categories. The dataset includes review text, star ratings, timestamps, and helpfulness votes, providing insight into user satisfaction and common complaints.',
     techStack: ['Python', 'Scikit-learn', 'Pandas', 'NumPy', 'TensorFlow'],
-    imageUrl: '/nandaarjuna.me/sentiment-cover.png',
-    detailImage: '/nandaarjuna.me/sentiment-detail.png',
+    imageUrl:
+      '/nandaarjuna.me/project_section/dicoding_certification/sentiment_analysis/sentiment-cover.png',
+    detailImage:
+      '/nandaarjuna.me/project_section/dicoding_certification/sentiment_analysis/sentiment-detail.png',
     features: [
       'Data Pipeline',
       'Exploratory Data Analysis',
@@ -189,8 +282,8 @@ export const projectsData: readonly Project[] = [
     description:
       'Built an automated MLOps pipeline for credit risk assessment. The system processes financial data, trains ensemble models for loan approval and risk scoring, and implements CI/CD for automated retraining. MLflow tracks experiments, while Prometheus and Grafana enable real-time production monitoring and alerting.',
     techStack: ['Python', 'Scikit-learn', 'Pandas', 'NumPy', 'Prometheus', 'Grafana', 'MLflow'],
-    imageUrl: '/nandaarjuna.me/mlops-cover.png',
-    detailImage: '/nandaarjuna.me/mlops-detail.png',
+    imageUrl: '/nandaarjuna.me/project_section/dicoding_certification/mlops/mlops-cover.png',
+    detailImage: '/nandaarjuna.me/project_section/dicoding_certification/mlops/mlops-detail.png',
     features: [
       'End-to-end MLOps implementation',
       'Automated retraining pipeline',
@@ -199,4 +292,3 @@ export const projectsData: readonly Project[] = [
     githubUrl: 'https://github.com/muhammadnandaaf/MSML-FinancialRisk_LoanApproval',
   },
 ];
-

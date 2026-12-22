@@ -14,7 +14,7 @@ export const certificatesData: readonly Certificate[] = [
     issuer: 'Lintasarta x Dicoding Indonesia',
     issueDate: 'June 2025',
     pdfPath: '/nandaarjuna.me/certificate/laskarai.pdf',
-    logoUrl: '/nandaarjuna.me/logo-laskar-ai.svg',
+    logoUrl: '/nandaarjuna.me/logo/logo-laskar-ai.svg',
   },
   {
     id: 2,
@@ -22,7 +22,7 @@ export const certificatesData: readonly Certificate[] = [
     issuer: 'Google, GoTo, Traveloka, Kemendikbudristek, & Dicoding Indonesia',
     issueDate: 'Dec 2023',
     pdfPath: '/nandaarjuna.me/certificate/bangkit.pdf',
-    logoUrl: '/nandaarjuna.me/bangkit.png',
+    logoUrl: '/nandaarjuna.me/logo/bangkit.png',
   },
   {
     id: 3,
@@ -30,7 +30,7 @@ export const certificatesData: readonly Certificate[] = [
     issuer: 'Dicoding Indonesia',
     issueDate: 'May 2025',
     pdfPath: '/nandaarjuna.me/certificate/Advanced Data Science.pdf',
-    logoUrl: '/nandaarjuna.me/dicoding.png',
+    logoUrl: '/nandaarjuna.me/logo/dicoding.png',
   },
   {
     id: 4,
@@ -38,7 +38,7 @@ export const certificatesData: readonly Certificate[] = [
     issuer: 'Dicoding Indonesia',
     issueDate: 'Oct 2024',
     pdfPath: '/nandaarjuna.me/certificate/Data Analyst with Python.pdf',
-    logoUrl: '/nandaarjuna.me/dicoding.png',
+    logoUrl: '/nandaarjuna.me/logo/dicoding.png',
   },
   {
     id: 5,
@@ -46,7 +46,7 @@ export const certificatesData: readonly Certificate[] = [
     issuer: 'Dicoding Indonesia',
     issueDate: 'Jan 2026',
     pdfPath: '/nandaarjuna.me/certificate/Machine Learning for Beginners.pdf',
-    logoUrl: '/nandaarjuna.me/dicoding.png',
+    logoUrl: '/nandaarjuna.me/logo/dicoding.png',
   },
   {
     id: 6,
@@ -55,7 +55,7 @@ export const certificatesData: readonly Certificate[] = [
     issueDate: 'Apr 2025',
     // Filename retains original repository spelling so the PDF link stays intact.
     pdfPath: '/nandaarjuna.me/certificate/Machine Learning Intermediete.pdf',
-    logoUrl: '/nandaarjuna.me/dicoding.png',
+    logoUrl: '/nandaarjuna.me/logo/dicoding.png',
   },
   {
     id: 7,
@@ -63,7 +63,7 @@ export const certificatesData: readonly Certificate[] = [
     issuer: 'Dicoding Indonesia',
     issueDate: 'Apr 2025',
     pdfPath: '/nandaarjuna.me/certificate/Machine Learning Expert.pdf',
-    logoUrl: '/nandaarjuna.me/dicoding.png',
+    logoUrl: '/nandaarjuna.me/logo/dicoding.png',
   },
   {
     id: 8,
@@ -71,7 +71,7 @@ export const certificatesData: readonly Certificate[] = [
     issuer: 'Dicoding Indonesia',
     issueDate: 'Jun 2025',
     pdfPath: '/nandaarjuna.me/certificate/Building Machine Learning System.pdf',
-    logoUrl: '/nandaarjuna.me/dicoding.png',
+    logoUrl: '/nandaarjuna.me/logo/dicoding.png',
   },
   {
     id: 9,
@@ -79,7 +79,7 @@ export const certificatesData: readonly Certificate[] = [
     issuer: 'Oracle',
     issueDate: 'Nov 2022',
     pdfPath: '/nandaarjuna.me/certificate/Database Foundation.pdf',
-    logoUrl: '/nandaarjuna.me/oracle.png',
+    logoUrl: '/nandaarjuna.me/logo/oracle.png',
   },
   {
     id: 10,
@@ -87,7 +87,7 @@ export const certificatesData: readonly Certificate[] = [
     issuer: 'Dicoding Indonesia',
     issueDate: 'May 2023',
     pdfPath: '/nandaarjuna.me/certificate/Basic Structured Query Language.pdf',
-    logoUrl: '/nandaarjuna.me/dicoding.png',
+    logoUrl: '/nandaarjuna.me/logo/dicoding.png',
   },
   {
     id: 11,
@@ -95,7 +95,7 @@ export const certificatesData: readonly Certificate[] = [
     issuer: 'Dicoding Indonesia',
     issueDate: 'Aug 2023',
     pdfPath: '/nandaarjuna.me/certificate/Memulai Pemrograman dengan Kotlin.pdf',
-    logoUrl: '/nandaarjuna.me/dicoding.png',
+    logoUrl: '/nandaarjuna.me/logo/dicoding.png',
   },
   {
     id: 12,
@@ -103,7 +103,7 @@ export const certificatesData: readonly Certificate[] = [
     issuer: 'Dicoding Indonesia',
     issueDate: 'Feb 2025',
     pdfPath: '/nandaarjuna.me/certificate/Getting Started Programming in Python.pdf',
-    logoUrl: '/nandaarjuna.me/dicoding.png',
+    logoUrl: '/nandaarjuna.me/logo/dicoding.png',
   },
   {
     id: 13,
@@ -111,7 +111,7 @@ export const certificatesData: readonly Certificate[] = [
     issuer: 'Dicoding Indonesia',
     issueDate: 'Feb 2025',
     pdfPath: '/nandaarjuna.me/certificate/Basic Data Visualization.pdf',
-    logoUrl: '/nandaarjuna.me/dicoding.png',
+    logoUrl: '/nandaarjuna.me/logo/dicoding.png',
   },
   {
     id: 14,
@@ -119,7 +119,7 @@ export const certificatesData: readonly Certificate[] = [
     issuer: 'Dicoding Indonesia',
     issueDate: 'Sep 2024',
     pdfPath: '/nandaarjuna.me/certificate/Basic Artificial Intelligence.pdf',
-    logoUrl: '/nandaarjuna.me/dicoding.png',
+    logoUrl: '/nandaarjuna.me/logo/dicoding.png',
   },
   {
     id: 15,
@@ -127,7 +127,7 @@ export const certificatesData: readonly Certificate[] = [
     issuer: 'Dicoding Indonesia',
     issueDate: 'Nov 2023',
     pdfPath: '/nandaarjuna.me/certificate/Basic Data Science.pdf',
-    logoUrl: '/nandaarjuna.me/dicoding.png',
+    logoUrl: '/nandaarjuna.me/logo/dicoding.png',
   },
   {
     id: 16,
@@ -136,7 +136,6 @@ export const certificatesData: readonly Certificate[] = [
     issueDate: 'May 2025',
     pdfPath:
       '/nandaarjuna.me/certificate/SERTIFIKAT KELULUSAN PELATIHAN - Basic Web Developer.pdf',
-    logoUrl: '/nandaarjuna.me/bpvp.png',
+    logoUrl: '/nandaarjuna.me/logo/bpvp.png',
   },
 ];
-
