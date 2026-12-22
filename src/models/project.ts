@@ -1,8 +1,8 @@
-export type ProjectCategory = 'web' | 'data';
+export type ProjectCategory = 'web' | 'data' | 'academic';
 
 export interface Project {
   id: number;
-  category: ProjectCategory;
+  category: Exclude<ProjectCategory, 'academic'>;
   title: string;
   subtitle: string;
   description: string;
@@ -14,10 +14,64 @@ export interface Project {
   githubUrl?: string;
 }
 
+export interface AcademicMetric {
+  label: string;
+  value: string;
+}
+
+export interface AcademicMilestone {
+  university: string;
+  logoUrl: string;
+  degree: string;
+  graduated: string;
+  gpa: string;
+  summary: string;
+  journal: string;
+  accreditation: string;
+  publicationTitle: string;
+  doiUrl: string;
+  doiLabel: string;
+  keyFocus: string;
+  resultSummary: string;
+  metrics: readonly AcademicMetric[];
+  keywords: readonly string[];
+  imageUrl: string;
+  imageAlt: string;
+}
+
 export const PROJECT_CATEGORIES: readonly { id: ProjectCategory; label: string }[] = [
   { id: 'web', label: 'Web Development' },
   { id: 'data', label: 'Data Science & ML' },
+  { id: 'academic', label: 'Academic Milestone' },
 ];
+
+export const academicMilestoneData: AcademicMilestone = {
+  university: 'Universitas Mulawarman',
+  logoUrl: '/nandaarjuna.me/logo/unmul.webp',
+  degree: 'Informatics · Software Engineering & Deep Learning',
+  graduated: 'December 2025',
+  gpa: '3.76',
+  summary:
+    'Graduated from Universitas Mulawarman in December 2025. During my studies, I specialized in Software Engineering and Deep Learning applications. As a milestone of my academic journey, I authored and published a peer-reviewed research paper in a SINTA 2 national accredited journal focusing on Computer Vision for Precision Agriculture.',
+  journal: 'Journal of Soft Computing Exploration',
+  accreditation: 'SINTA 2 Accredited Journal',
+  publicationTitle:
+    'Comparative of YOLOv5 and YOLOv8 for rice leaf disease detection on diverse image datasets',
+  doiUrl: 'https://doi.org/10.52465/joscex.v7i1.19',
+  doiLabel: '10.52465/joscex.v7i1.19',
+  keyFocus:
+    'Evaluated and benchmarked anchor-free object detection models (YOLOv8 vs YOLOv5) using public and field-collected private datasets to identify rice leaf diseases (Brownspot, Hispa, Sheath Blight).',
+  resultSummary:
+    'Achieved peak performance using YOLOv8 with a Precision of 0.907 and mAP50 of 0.924, proving its robustness in dynamic, real-world agricultural environments.',
+  metrics: [
+    { label: 'YOLOv8 Precision', value: '0.907' },
+    { label: 'YOLOv8 mAP50', value: '0.924' },
+  ],
+  keywords: ['YOLOv8', 'YOLOv5', 'Computer Vision', 'Deep Learning', 'Precision Agriculture'],
+  imageUrl: '/nandaarjuna.me/project_section/journal/journal1.png',
+  imageAlt:
+    'Journal of Soft Computing Exploration publication page for Comparative of YOLOv5 and YOLOv8 for rice leaf disease detection on diverse image datasets',
+};
 
 const TECH_ICON_SLUGS: Readonly<Record<string, string>> = {
   python: 'python',

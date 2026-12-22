@@ -1,63 +1,185 @@
 import { useRef, useState, type KeyboardEvent } from 'react';
-import { getTechLogoUrl, type Project, type ProjectCategory } from '../models/project';
+import type { ImagePreview } from '../controllers/usePortfolioController';
+import type { AcademicMilestone, Project, ProjectCategory } from '../models/project';
+import { FannedCardStack, type FannedCardItem } from './FannedCardStack';
+import { ExternalLinkIcon } from './Icons';
 
 interface ProjectGalleryProps {
   categories: readonly { id: ProjectCategory; label: string }[];
   activeCategory: ProjectCategory;
   onSelectCategory: (category: ProjectCategory) => void;
   projects: readonly Project[];
+  academicMilestone: AcademicMilestone;
   categoryCounts: Record<ProjectCategory, number>;
-  onSelectProject: (project: Project, triggerEl: HTMLElement) => void;
+  onSelectProject: (project: Project, triggerEl?: HTMLElement | null) => void;
+  onPreviewImage: (image: ImagePreview, triggerEl: HTMLElement) => void;
 }
 
-function TechChip({ tech }: { tech: string }) {
-  const [iconFailed, setIconFailed] = useState(false);
+function AcademicMilestoneCard({
+  milestone,
+  onPreviewImage,
+}: {
+  milestone: AcademicMilestone;
+  onPreviewImage: (image: ImagePreview, triggerEl: HTMLElement) => void;
+}) {
+  const [logoFailed, setLogoFailed] = useState(false);
+  const [journalFailed, setJournalFailed] = useState(false);
 
   return (
-    <span className="neu-inset-sm px-2.5 py-1.5 rounded-[10px] inline-flex items-center gap-2 text-xs font-medium text-neu-secondary">
-      {!iconFailed && (
-        <span className="size-5 rounded-[6px] bg-neu-icon-plate inline-flex items-center justify-center shrink-0">
-          <img
-            src={getTechLogoUrl(tech)}
-            alt=""
-            aria-hidden="true"
-            width={14}
-            height={14}
-            loading="lazy"
-            decoding="async"
-            onError={() => setIconFailed(true)}
-            className="size-3.5 object-contain"
-          />
-        </span>
-      )}
-      <span>{tech}</span>
-    </span>
-  );
-}
+    <article className="neu-raised rounded-[24px] p-6 sm:p-8 lg:p-10 space-y-8">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+        <div className="flex items-center gap-4 min-w-0">
+          <div className="neu-inset-sm size-16 sm:size-20 rounded-[16px] p-1.5 overflow-hidden flex items-center justify-center shrink-0">
+            {!logoFailed ? (
+              <img
+                src={milestone.logoUrl}
+                alt={`${milestone.university} logo`}
+                width={80}
+                height={80}
+                loading="lazy"
+                decoding="async"
+                onError={() => setLogoFailed(true)}
+                className="w-full h-full object-cover object-center rounded-[11px]"
+              />
+            ) : (
+              <span className="font-display font-bold text-lg text-neu-accent" aria-hidden="true">
+                UM
+              </span>
+            )}
+          </div>
 
-function ProjectThumbnail({ src, title }: { src: string; title: string }) {
-  const [failed, setFailed] = useState(false);
-
-  return (
-    <div className="neu-inset rounded-[14px] p-2 overflow-hidden aspect-16/10 flex items-center justify-center">
-      {!failed ? (
-        <img
-          src={src}
-          alt={`${title} screenshot`}
-          width={640}
-          height={400}
-          loading="lazy"
-          decoding="async"
-          onError={() => setFailed(true)}
-          className="w-full h-full object-cover rounded-[10px]"
-        />
-      ) : (
-        <div className="px-4 text-center">
-          <p className="font-display font-semibold text-sm text-neu-ink">{title}</p>
-          <p className="text-xs text-neu-muted mt-1">Preview unavailable</p>
+          <div className="min-w-0">
+            <p className="font-display font-semibold text-xs sm:text-sm text-neu-accent mb-1">
+              Graduated {milestone.graduated}
+            </p>
+            <h3 className="font-display font-bold text-2xl sm:text-3xl leading-tight text-neu-ink">
+              {milestone.university}
+            </h3>
+            <p className="text-xs sm:text-sm text-neu-muted mt-1">{milestone.degree}</p>
+          </div>
         </div>
-      )}
-    </div>
+
+        <div className="neu-inset-sm rounded-[16px] px-5 py-3 self-start sm:self-auto shrink-0">
+          <span className="block text-xs font-medium text-neu-muted">Grade (GPA)</span>
+          <span className="font-display font-extrabold text-2xl sm:text-3xl tabular-nums text-neu-accent">
+            {milestone.gpa}
+          </span>
+        </div>
+      </div>
+
+      <p className="text-sm sm:text-base text-neu-secondary leading-relaxed max-w-4xl">
+        {milestone.summary}
+      </p>
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="lg:col-span-6 flex flex-col gap-5 min-w-0">
+          <button
+            type="button"
+            onClick={(event) =>
+              onPreviewImage(
+                {
+                  src: milestone.imageUrl,
+                  alt: milestone.imageAlt,
+                  title: milestone.journal,
+                  subtitle: milestone.accreditation,
+                },
+                event.currentTarget,
+              )
+            }
+            aria-label={`Preview publication screenshot from ${milestone.journal}`}
+            className="group w-full neu-interactive rounded-[20px] p-3 text-left"
+          >
+            <div className="neu-inset rounded-[14px] p-2 overflow-hidden aspect-16/11 flex items-center justify-center">
+              {!journalFailed ? (
+                <img
+                  src={milestone.imageUrl}
+                  alt={milestone.imageAlt}
+                  width={720}
+                  height={495}
+                  loading="lazy"
+                  decoding="async"
+                  onError={() => setJournalFailed(true)}
+                  className="w-full h-full object-cover object-top rounded-[10px]"
+                />
+              ) : (
+                <div className="px-4 py-12 text-center">
+                  <p className="font-display font-semibold text-sm text-neu-ink">
+                    {milestone.journal}
+                  </p>
+                  <p className="text-xs text-neu-muted mt-1">Preview unavailable</p>
+                </div>
+              )}
+            </div>
+            <span className="mt-2.5 block text-center text-xs font-medium text-neu-muted group-hover:text-neu-accent transition-colors">
+              Click to preview publication page
+            </span>
+          </button>
+
+          <div className="grid grid-cols-2 gap-4">
+            {milestone.metrics.map((metric) => (
+              <div key={metric.label} className="neu-inset-sm rounded-[14px] p-4">
+                <span className="block text-xs font-medium text-neu-muted mb-1">
+                  {metric.label}
+                </span>
+                <span className="font-display font-bold text-2xl tabular-nums text-neu-ink">
+                  {metric.value}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="lg:col-span-6 flex flex-col gap-5 min-w-0">
+          <div>
+            <p className="font-display font-semibold text-xs sm:text-sm text-neu-accent mb-1.5">
+              {milestone.journal} · {milestone.accreditation}
+            </p>
+            <h4 className="font-display font-bold text-xl sm:text-2xl leading-snug text-neu-ink">
+              &ldquo;{milestone.publicationTitle}&rdquo;
+            </h4>
+          </div>
+
+          <div className="neu-inset-sm rounded-[14px] p-4 space-y-3">
+            <div>
+              <p className="font-display font-semibold text-xs text-neu-accent mb-1">Key Focus</p>
+              <p className="text-sm text-neu-secondary leading-relaxed">{milestone.keyFocus}</p>
+            </div>
+            <div>
+              <p className="font-display font-semibold text-xs text-neu-accent mb-1">
+                Benchmark Result
+              </p>
+              <p className="text-sm text-neu-secondary leading-relaxed">
+                {milestone.resultSummary}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            {milestone.keywords.map((keyword) => (
+              <span
+                key={keyword}
+                className="neu-inset-sm px-3 py-1.5 rounded-[10px] text-xs font-medium text-neu-secondary"
+              >
+                {keyword}
+              </span>
+            ))}
+          </div>
+
+          <div className="pt-1 flex flex-col sm:flex-row sm:items-center gap-3">
+            <a
+              href={milestone.doiUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="neu-accent-cta min-h-12 px-6 py-3 rounded-[14px] inline-flex items-center justify-center gap-2.5 font-display font-semibold text-sm sm:text-base"
+            >
+              <span>Read Publication (DOI)</span>
+              <ExternalLinkIcon className="size-4 shrink-0" size={16} />
+            </a>
+            <span className="text-xs text-neu-muted wrap-anywhere">DOI: {milestone.doiLabel}</span>
+          </div>
+        </div>
+      </div>
+    </article>
   );
 }
 
@@ -66,11 +188,12 @@ export function ProjectGallery({
   activeCategory,
   onSelectCategory,
   projects,
+  academicMilestone,
   categoryCounts,
   onSelectProject,
+  onPreviewImage,
 }: ProjectGalleryProps) {
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
-  const [featured, ...rest] = projects;
 
   const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     let nextIndex = index;
@@ -87,6 +210,21 @@ export function ProjectGallery({
   };
 
   const fallbackCategory = categories.find((category) => category.id !== activeCategory);
+
+  const fannedItems: FannedCardItem[] = projects.map((project) => ({
+    id: project.id,
+    title: project.title,
+    image: project.imageUrl,
+    subtitle: project.subtitle,
+    href: project.websiteUrl ?? project.githubUrl,
+  }));
+
+  const handleSelectFannedItem = (item: FannedCardItem) => {
+    const matched = projects.find((project) => project.id === item.id);
+    if (!matched) return;
+    const triggerEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    onSelectProject(matched, triggerEl);
+  };
 
   return (
     <section
@@ -129,15 +267,17 @@ export function ProjectGallery({
                   tabIndex={isSelected ? 0 : -1}
                   onClick={() => onSelectCategory(category.id)}
                   onKeyDown={(event) => handleTabKeyDown(event, index)}
-                  className={`min-h-11 px-4 sm:px-5 rounded-[12px] font-display font-semibold text-sm inline-flex items-center gap-2 transition-all ${isSelected
+                  className={`min-h-11 px-4 sm:px-5 rounded-[12px] font-display font-semibold text-sm inline-flex items-center gap-2 transition-all ${
+                    isSelected
                       ? 'neu-raised-sm text-neu-accent'
                       : 'text-neu-secondary hover:text-neu-ink'
-                    }`}
+                  }`}
                 >
                   <span>{category.label}</span>
                   <span
-                    className={`text-xs font-semibold px-2 py-0.5 rounded-[8px] ${isSelected ? 'neu-inset-sm text-neu-accent' : 'text-neu-muted'
-                      }`}
+                    className={`text-xs font-semibold px-2 py-0.5 rounded-[8px] ${
+                      isSelected ? 'neu-inset-sm text-neu-accent' : 'text-neu-muted'
+                    }`}
                   >
                     {categoryCounts[category.id]}
                   </span>
@@ -152,7 +292,12 @@ export function ProjectGallery({
           id={`panel-${activeCategory}`}
           aria-labelledby={`tab-${activeCategory}`}
         >
-          {projects.length === 0 ? (
+          {activeCategory === 'academic' ? (
+            <AcademicMilestoneCard
+              milestone={academicMilestone}
+              onPreviewImage={onPreviewImage}
+            />
+          ) : fannedItems.length === 0 ? (
             <div className="neu-inset rounded-[20px] p-10 text-center">
               <p className="font-display font-semibold text-lg text-neu-ink mb-2">
                 No projects listed in this category yet
@@ -171,84 +316,14 @@ export function ProjectGallery({
               )}
             </div>
           ) : (
-            <div className="space-y-8">
-              {featured && (
-                <button
-                  key={featured.id}
-                  type="button"
-                  onClick={(event) => onSelectProject(featured, event.currentTarget)}
-                  className="w-full text-left neu-interactive rounded-[20px] p-5 sm:p-7 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center group"
-                >
-                  <div className="lg:col-span-7 min-w-0">
-                    <ProjectThumbnail src={featured.imageUrl} title={featured.title} />
-                  </div>
-
-                  <div className="lg:col-span-5 flex flex-col gap-4 min-w-0">
-                    <div>
-                      <p className="text-xs font-semibold text-neu-accent mb-1.5">
-                        {featured.subtitle}
-                      </p>
-                      <h3 className="font-display font-bold text-2xl sm:text-3xl leading-snug text-neu-ink group-hover:text-neu-accent transition-colors">
-                        {featured.title}
-                      </h3>
-                    </div>
-
-                    <p className="text-sm sm:text-base text-neu-secondary leading-relaxed line-clamp-3">
-                      {featured.description}
-                    </p>
-
-                    <div className="flex flex-wrap gap-2">
-                      {featured.techStack.map((tech) => (
-                        <TechChip key={tech} tech={tech} />
-                      ))}
-                    </div>
-
-                    <span className="pt-2 font-display font-semibold text-sm text-neu-accent inline-flex items-center">
-                      Inspect project details
-                    </span>
-                  </div>
-                </button>
-              )}
-
-              {rest.length > 0 && (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-                  {rest.map((project) => (
-                    <button
-                      key={project.id}
-                      type="button"
-                      onClick={(event) => onSelectProject(project, event.currentTarget)}
-                      className="w-full text-left neu-interactive rounded-[20px] p-5 sm:p-6 flex flex-col gap-5 group min-w-0"
-                    >
-                      <ProjectThumbnail src={project.imageUrl} title={project.title} />
-
-                      <div className="flex-1 flex flex-col gap-3 min-w-0">
-                        <div>
-                          <p className="text-xs font-semibold text-neu-accent mb-1">
-                            {project.subtitle}
-                          </p>
-                          <h3 className="font-display font-bold text-xl leading-snug text-neu-ink group-hover:text-neu-accent transition-colors">
-                            {project.title}
-                          </h3>
-                        </div>
-
-                        <p className="text-sm text-neu-secondary leading-relaxed line-clamp-2">
-                          {project.description}
-                        </p>
-
-                        <div className="flex flex-wrap gap-2 pt-1 mt-auto">
-                          {project.techStack.map((tech) => (
-                            <TechChip key={tech} tech={tech} />
-                          ))}
-                        </div>
-
-                        <span className="pt-2 font-display font-semibold text-sm text-neu-accent">
-                          Inspect project details
-                        </span>
-                      </div>
-                    </button>
-                  ))}
-                </div>
-              )}
+            <div className="neu-raised rounded-[26px] p-2 sm:p-2.5">
+              <FannedCardStack
+                key={activeCategory}
+                items={fannedItems}
+                initialIndex={0}
+                ctaLabel="Inspect Project Details"
+                onSelect={handleSelectFannedItem}
+              />
             </div>
           )}
         </div>

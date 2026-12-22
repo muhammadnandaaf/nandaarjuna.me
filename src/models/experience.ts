@@ -13,6 +13,7 @@ export interface ExperiencePhoto {
 export interface WorkExperienceItem {
   id: number;
   company: string;
+  logoUrl: string;
   industry: string;
   role: string;
   period: string;
@@ -26,6 +27,7 @@ export const workExperiencesData: readonly WorkExperienceItem[] = [
   {
     id: 1,
     company: 'PT. Menumbar Kaltim',
+    logoUrl: '/nandaarjuna.me/logo/mk.png',
     industry: 'Ship Building, Docking & Ship Repairs',
     role: 'Staff Software Engineer',
     period: 'March 2026 - Present',

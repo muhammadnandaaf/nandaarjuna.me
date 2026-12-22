@@ -1,73 +1,140 @@
-# React + TypeScript + Vite
+# Product Requirements Document (PRD): nandaarjuna.me
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio web application for **Muhammad Nandaarjuna F.** (Fullstack Web Engineer & Data Science practitioner), deployed on GitHub Pages at `/nandaarjuna.me/`.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 1. Product Overview & Objectives
 
-## React Compiler
+- **Purpose:** Present verified professional work experience, enterprise fullstack web builds, machine learning / MLOps case studies, peer-reviewed academic research, and PDF certifications in one responsive, accessible single-page experience.
+- **Target Audience:** Engineering recruiters, hiring managers, and technical collaborators.
+- **Key Experience Goals:**
+  - Dual **Light Neumorphism** and **Dark Neumorphism** themes with full WCAG AA/AAA text contrast.
+  - Tactile, interactive media inspection via accessible pop-up modals (no unnecessary page hops).
+  - Lightweight MVC-inspired code organization (`models` -> `controllers` -> `components`) with zero external UI or animation library bloat.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 2. Tech Stack & Tooling
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+| Layer | Technology | Version / Notes |
+|---|---|---|
+| **UI Library** | React (`react`, `react-dom`) | `^19.2.0` (Functional Components + Hooks) |
+| **Language** | TypeScript | `~5.9.3` (`strict`, `verbatimModuleSyntax`, `erasableSyntaxOnly`) |
+| **Bundler** | Vite (`rolldown-vite`) | `7.2.5` (`base: "/nandaarjuna.me/"`) |
+| **Styling** | Tailwind CSS + `@tailwindcss/postcss` | `^4.1.18` (CSS-first `@theme inline` + `@layer utilities`) |
+| **Typography** | Google Fonts (`Outfit` + `Work Sans`) | Loaded with `preconnect` and `display=swap` |
+| **Linting** | ESLint + `typescript-eslint` + `eslint-plugin-react-hooks` | ESLint `^9.39.1`, React Hooks `^7.0.1` |
+| **CI/CD & Hosting** | GitHub Actions -> GitHub Pages | Node.js 24 actions (`checkout@v7`, `setup-node@v7`, `configure-pages@v6`, `upload-pages-artifact@v4`, `deploy-pages@v5`) |
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Zero runtime third-party UI kits, icon packages, or animation libraries are installed; all icons (`src/components/Icons.tsx`) and transitions are implemented natively in SVG and CSS.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 3. Software Architecture
+
+```mermaid
+graph LR
+    M["Models (src/models/*): profile, experience, project, certificate"] --> C["Controllers (src/controllers/*): useThemeController, usePortfolioController"]
+    C --> V["Views (src/components/*): Navbar, Hero, WorkExperience, ProjectGallery, FannedCardStack, CertificationSection, Footer"]
+    C --> MOD["Modals: WorkExperienceModal, ProjectModal, CertificateModal, ProfileModal"]
+    T["src/types/* (backwards-compatible re-exports)"] -.-> M
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+- **Models (`src/models/`):** Pure TypeScript interfaces, static domain datasets, and slug helpers (`profile.ts`, `experience.ts`, `project.ts`, `certificate.ts`).
+- **Controllers (`src/controllers/`):**
+  - `useThemeController.ts`: Manages `'light' | 'dark'` theme state, `localStorage` persistence (`nanda-theme`), `prefers-color-scheme` fallback, and `<html data-theme>` + `colorScheme` sync (paired with an inline FOUC-prevention script in `index.html`).
+  - `usePortfolioController.ts`: Centralizes active project tab state, modal state (`selectedExperience`, `selectedProject`, `selectedCertificate`, `previewImage`), mutual-exclusion modal opening, focus restoration via `lastTriggerRef`, and mobile drawer state.
+- **Views (`src/components/`):** Presentational components receiving data and callbacks via props.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+---
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 4. Design System & Theming (`DESIGN.md`)
+
+- **Light Neumorphism:** Base `#E6EBF2`, Highlight `#FAFCFF`, Shadow `#BFC9D7`, Ink `#0F1B2D` (14.43:1), Accent `#A83600` (5.49:1 on base; `#FFFFFF` on accent 6.58:1).
+- **Dark Neumorphism:** Base `#0F0F0F`, Highlight `#222222`, Shadow `#040404`, Ink `#F4F4F5` (16.55:1), Monochrome Light Accent `#E6EBF2` (15.11:1 on elevated surface; `#0F0F0F` on accent 16.00:1).
+- **Hover & Press Physics:** Pure borderless tactile depth (`border: 0` on neumorphic surfaces). Cards pop outward on hover (`translateY(-2px)`) and press inward (`inset`) on active; buttons recess gently inward on hover/press.
+- **Modal Pop-Up Animation:** GPU-composited `180ms` backdrop fade + `240ms` spring scale/translate entrance (`prefers-reduced-motion` compliant).
+
+---
+
+## 5. Functional Requirements by Section
+
+### 5.1 Header & Navigation (`Navbar.tsx`)
+- Sticky neumorphic navigation bar with brand monogram (`MN`), 5 real section anchors (`#about`, `#experience`, `#projects`, `#certifications`, `#contact`), Light/Dark theme switch (`aria-pressed`), labeled mobile `Menu` drawer (`Escape` closable), and a keyboard `Skip to main content` link.
+
+### 5.2 Hero & Portrait Preview (`Hero.tsx`, `ProfileModal.tsx`)
+- Asymmetric 12-column introduction with role kicker, display name, bio, primary CTA (`View Selected Work` -> `#projects`), and secondary CTA (`Send an Email` -> `mailto:`).
+- Softened studio portrait frame (`fetchPriority="high"`, explicit dimensions, tonal vignette) clickable to open a full uncropped pop-up preview modal.
+
+### 5.3 Work Experience Overview & Detail Modal (`WorkExperience.tsx`, `WorkExperienceModal.tsx`)
+- **Front View:** High-level clickable preview card displaying the company logo (`public/logo/mk.png`), role (**Staff Software Engineer** at **PT. Menumbar Kaltim**, `March 2026 - Present`), summary excerpt, top stack tags, and system count cue.
+- **Detail Modal:** Opens with full summary, all 5 core enterprise systems (`GA-MS`, `HSE-MK`, `E-File`, `AxWeb`, `Automated Notification System`) with direct `Visit Website` links, full Core Stack chips, and an interactive 3-photo gallery (`work_section1..3.jpeg`).
+
+### 5.4 Projects & Academic Milestone (`ProjectGallery.tsx`, `FannedCardStack.tsx`, `ProjectModal.tsx`)
+- Accessible ARIA `tablist` (`ArrowLeft`/`ArrowRight`/`Home`/`End`) switching across 3 tabs:
+  1. **Web Development (7 projects):** `GA-MS (Management System)`, `HSE-MK (K3LH Digital Portal)`, `E-File (Workforce Management)`, `Automated Notification System`, `Overtime Management System (SPL)`, `Agrolens`, `Badminton Court Rental System`.
+  2. **Data Science & ML (5 projects):** `Agrolens`, `HR Analytics Project`, `Academic Analytics`, `Instagram Review`, `Loan Approval & Risk Assessment System`.
+  3. **Academic Milestone (1 entry):** **Universitas Mulawarman** (`December 2025`, `GPA 3.76`, `unmul.webp`), SINTA 2 publication in **Journal of Soft Computing Exploration** (`YOLOv8` Precision `0.907`, mAP50 `0.924`, DOI `https://doi.org/10.52465/joscex.v7i1.19`), and clickable publication screenshot (`journal1.png`).
+- **Fanned Card Stack (Arc / Depth Carousel):** Renders Web & Data projects in a dark ambient stage (`bg-zinc-950`, blurred active backdrop, vignette) with circular 5-card depth offsets (`|offset| <= 2` on desktop, `|offset| <= 1` and `170px x 170px` cards on `< 640px`), keyboard Left/Right support, click-to-center side cards, and click-center / high-contrast pill CTA to open `ProjectModal`.
+- **Project Modal:** Full detail screenshot, overview, key capabilities, tech stack icons, and conditional `Visit Website` / `View Source on GitHub` links.
+
+### 5.5 Certifications Infinite-Loop Carousel (`CertificationSection.tsx`, `CertificateModal.tsx`)
+- Seamless horizontal infinite-loop carousel displaying all 16 certificates using `deltaTime`-normalized `requestAnimationFrame` scroll wrapping (`firstSetRef.offsetWidth`) with cloned loop cards hidden from screen readers and `Tab` order.
+- Includes `Prev`, `Pause/Play`, and `Next` controls, automatic pause on hover/focus/touch/modal-open, and default pause under `prefers-reduced-motion: reduce`.
+- Clicking any card opens `CertificateModal` with an inline full-page PDF preview (`#page=1&view=Fit&navpanes=0&toolbar=0` via `encodeURI`), plus `Download PDF` and `Open PDF in New Tab` fallbacks.
+
+### 5.6 Contact Footer (`Footer.tsx`)
+- Grounded 2-column neumorphic card with direct email CTA (`mailto:muhammadnandaaf@gmail.com`), 4 external social tiles (`GitHub`, `LinkedIn`, `Instagram`, `WhatsApp`), copyright notice, and `Back to top` anchor.
+
+---
+
+## 6. Directory & Asset Structure
+
+```text
+nandaarjuna.me/
+├── .github/workflows/deploy.yml   # GitHub Pages CI/CD (Node 24)
+├── DESIGN.md                      # Visual tokens & verified contrast matrix
+├── index.html                     # Fonts, favicon, and anti-FOUC theme script
+├── public/
+│   ├── certificate/               # 16 certification PDFs
+│   ├── logo/                      # favicon.svg, mk.png, unmul.webp, issuer logos
+│   ├── project_section/           # Project screenshots grouped by domain
+│   ├── work_section/              # Work experience photos
+│   └── pp.jpg                     # Hero profile portrait
+└── src/
+    ├── models/                    # profile.ts, experience.ts, project.ts, certificate.ts
+    ├── controllers/               # useThemeController.ts, usePortfolioController.ts
+    ├── components/                # UI views, FannedCardStack, Icons, and modals
+    ├── types/                     # Backwards-compatible model re-exports
+    ├── App.tsx                    # Root composition wiring controllers to views
+    └── index.css                  # Light/Dark Neumorphism CSS variables & utilities
 ```
+
+---
+
+## 7. Non-Functional Requirements
+
+- **Accessibility (WCAG 2.2 AA):** Semantic landmarks (`header`, `nav`, `main`, `footer`), sequential headings (`h1 -> h2 -> h3 -> h4`), >= 44px touch targets, 3px `:focus-visible` outlines, modal focus traps + `Escape` + focus restoration, `aria-hidden="true"` on decorative icons, and `prefers-reduced-motion` support.
+- **Resilience:** Empty states for every collection and error fallbacks for all portraits, logos, and screenshots.
+- **Performance:** Intrinsic `width`/`height` dimensions on media, `fetchPriority="high"` on the Hero portrait, `loading="lazy"` on below-the-fold assets, and zero render-blocking third-party scripts.
+
+---
+
+## 8. Development & Deployment
+
+```bash
+# Install dependencies
+npm install
+
+# Run local development server
+npm run dev
+
+# Type-check and build production bundle into ./dist
+npm run build
+
+# Run ESLint
+npm run lint
+```
+
+Pushing to `main` triggers `.github/workflows/deploy.yml`, which installs dependencies via `npm ci`, builds `./dist`, uploads the Pages artifact, and publishes to GitHub Pages (requires **Settings > Pages > Source: GitHub Actions**).

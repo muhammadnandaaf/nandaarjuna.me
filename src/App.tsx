@@ -7,6 +7,7 @@ import { ProfileModal } from './components/ProfileModal';
 import { ProjectGallery } from './components/ProjectGallery';
 import { ProjectModal } from './components/ProjectModal';
 import { WorkExperience } from './components/WorkExperience';
+import { WorkExperienceModal } from './components/WorkExperienceModal';
 import { usePortfolioController } from './controllers/usePortfolioController';
 import { useThemeController } from './controllers/useThemeController';
 
@@ -50,7 +51,7 @@ export default function App() {
 
         <WorkExperience
           experiences={portfolio.workExperiences}
-          onPreviewPhoto={portfolio.openImagePreview}
+          onSelectExperience={portfolio.openExperience}
         />
 
         <ProjectGallery
@@ -58,8 +59,10 @@ export default function App() {
           activeCategory={portfolio.activeCategory}
           onSelectCategory={portfolio.setActiveCategory}
           projects={portfolio.filteredProjects}
+          academicMilestone={portfolio.academicMilestone}
           categoryCounts={portfolio.categoryCounts}
           onSelectProject={portfolio.openProject}
+          onPreviewImage={portfolio.openImagePreview}
         />
 
         <CertificationSection
@@ -70,6 +73,14 @@ export default function App() {
       </main>
 
       <Footer profile={portfolio.profile} />
+
+      {portfolio.selectedExperience && (
+        <WorkExperienceModal
+          key={portfolio.selectedExperience.id}
+          experience={portfolio.selectedExperience}
+          onClose={portfolio.closeExperience}
+        />
+      )}
 
       {portfolio.previewImage && (
         <ProfileModal

@@ -8,19 +8,19 @@
 
 ## Color Tokens & Verified WCAG AA/AAA Contrast
 
-| Token | Light Mode | Light Ratio on Base (`#E6EBF2`) | Dark Mode | Dark Ratio on Elevated (`#202838`) | Role |
+| Token | Light Mode | Light Ratio on Base (`#E6EBF2`) | Dark Mode | Dark Ratio on Elevated (`#161616`) | Role |
 |---|---|---|---|---|---|
-| `--neu-base` | `#E6EBF2` | Base | `#1B2230` | Base | Page ground plane |
-| `--neu-surface` | `#E6EBF2` | Base | `#1B2230` | Base | Default neumorphic surface |
-| `--neu-surface-elevated` | `#ECF0F6` | Raised | `#202838` | Raised | Modal & subtle outward hover lift |
-| `--neu-surface-inset` | `#DDE3EC` | Recessed | `#151B27` | Recessed | Inset wells, active tabs, pressed state |
-| `--neu-ink` | `#0F1B2D` | 14.43:1 (13.41:1 on inset) | `#F1F5F9` | 13.48:1 | Primary headings and body |
-| `--neu-secondary` | `#334155` | 8.64:1 | `#CBD5E1` | 9.95:1 | Body copy and descriptions |
-| `--neu-muted` | `#475569` | 6.33:1 (5.88:1 on inset) | `#94A3B8` | 5.76:1 | Metadata, dates, subtle labels |
-| `--neu-accent` | `#A83600` | 5.49:1 (5.10:1 on inset) | `#E6EBF2` | 12.33:1 (13.30:1 on base) | Active tab, focus ring, primary CTA |
-| `--neu-on-accent` | `#FFFFFF` | 6.58:1 on `#A83600` | `#1B2230` | 13.30:1 on `#E6EBF2` | Text on accent buttons |
-| `--neu-shadow-light` | `#FAFCFF` | Top-left light | `#283347` | Top-left rim light | Dual-shadow highlight |
-| `--neu-shadow-dark` | `#BFC9D7` | Bottom-right shadow | `#0E131C` | Bottom-right cast shadow | Dual-shadow depth |
+| `--neu-base` | `#E6EBF2` | Base | `#0F0F0F` | Base | Page ground plane |
+| `--neu-surface` | `#E6EBF2` | Base | `#0F0F0F` | Base | Default neumorphic surface |
+| `--neu-surface-elevated` | `#ECF0F6` | Raised | `#161616` | Raised | Modal & subtle outward hover lift |
+| `--neu-surface-inset` | `#DDE3EC` | Recessed | `#0A0A0A` | Recessed | Inset wells, active tabs, pressed state |
+| `--neu-ink` | `#0F1B2D` | 14.43:1 (13.41:1 on inset) | `#F4F4F5` | 16.55:1 | Primary headings and body |
+| `--neu-secondary` | `#334155` | 8.64:1 | `#D4D4D8` | 12.24:1 | Body copy and descriptions |
+| `--neu-muted` | `#475569` | 6.33:1 (5.88:1 on inset) | `#A1A1AA` | 7.16:1 | Metadata, dates, subtle labels |
+| `--neu-accent` | `#A83600` | 5.49:1 (5.10:1 on inset) | `#E6EBF2` | 15.11:1 (16.00:1 on base) | Active tab, focus ring, primary CTA |
+| `--neu-on-accent` | `#FFFFFF` | 6.58:1 on `#A83600` | `#0F0F0F` | 16.00:1 on `#E6EBF2` | Text on accent buttons |
+| `--neu-shadow-light` | `#FAFCFF` | Top-left light | `#222222` | Top-left rim light | Dual-shadow highlight |
+| `--neu-shadow-dark` | `#BFC9D7` | Bottom-right shadow | `#040404` | Bottom-right cast shadow | Dual-shadow depth |
 
 ## Typography (`ui-ux-pro-max` Pairing #11: Geometric Modern)
 - **Display / Headings:** `Outfit` (600-800) chosen for clean geometric proportions that complement sculpted neumorphic contours without mimicking default AI fonts.

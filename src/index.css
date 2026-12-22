@@ -21,21 +21,21 @@
 }
 
 [data-theme="dark"] {
-  --neu-base: #1B2230;
-  --neu-surface: #1B2230;
-  --neu-surface-elevated: #202838;
-  --neu-surface-inset: #151B27;
-  --neu-ink: #F1F5F9;
-  --neu-secondary: #CBD5E1;
-  --neu-muted: #94A3B8;
+  --neu-base: #0F0F0F;
+  --neu-surface: #0F0F0F;
+  --neu-surface-elevated: #161616;
+  --neu-surface-inset: #0A0A0A;
+  --neu-ink: #F4F4F5;
+  --neu-secondary: #D4D4D8;
+  --neu-muted: #A1A1AA;
   --neu-accent: #E6EBF2;
   --neu-accent-hover: #F4F7FB;
-  --neu-on-accent: #1B2230;
-  --neu-shadow-light: #283347;
-  --neu-shadow-dark: #0E131C;
-  --neu-scrim: rgba(7, 10, 16, 0.78);
+  --neu-on-accent: #0F0F0F;
+  --neu-shadow-light: #222222;
+  --neu-shadow-dark: #040404;
+  --neu-scrim: rgba(0, 0, 0, 0.80);
   --neu-icon-plate: #E6EBF2;
-  --neu-portrait-vignette: rgba(14, 19, 28, 0.42);
+  --neu-portrait-vignette: rgba(0, 0, 0, 0.48);
   --neu-portrait-filter: brightness(0.88) contrast(0.94) saturate(0.92);
 }
 
