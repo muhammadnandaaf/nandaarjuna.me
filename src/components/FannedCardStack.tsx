@@ -1,6 +1,14 @@
 'use client';
 
-import { useEffect, useState, type CSSProperties, type KeyboardEvent } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent,
+  type PointerEvent,
+} from 'react';
 import { ChevronLeftIcon, ChevronRightIcon } from './Icons';
 
 export interface FannedCardItem {
@@ -17,6 +25,10 @@ export interface FannedCardStackProps {
   ctaLabel?: string;
   onSelect?: (item: FannedCardItem) => void;
 }
+
+const WHEEL_COOLDOWN_MS = 260;
+const WHEEL_THRESHOLD = 20;
+const DRAG_THRESHOLD_PX = 42;
 
 function readIsCompact(): boolean {
   if (typeof window === 'undefined') return false;
@@ -86,7 +98,6 @@ function getCardPresentation(
 export function FannedCardStack({
   items,
   initialIndex = 0,
-  ctaLabel = 'Inspect Project',
   onSelect,
 }: FannedCardStackProps) {
   const safeInitial =
@@ -94,7 +105,23 @@ export function FannedCardStack({
 
   const [activeIndex, setActiveIndex] = useState(safeInitial);
   const [isCompact, setIsCompact] = useState(readIsCompact);
+  const [isDragging, setIsDragging] = useState(false);
   const [brokenImages, setBrokenImages] = useState<Record<string | number, boolean>>({});
+
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const wheelLockUntilRef = useRef(0);
+  const dragStartXRef = useRef<number | null>(null);
+  const didDragRef = useRef(false);
+
+  const itemCount = items.length;
+
+  const moveBy = useCallback(
+    (delta: -1 | 1) => {
+      if (itemCount <= 1) return;
+      setActiveIndex((prev) => (prev + delta + itemCount) % itemCount);
+    },
+    [itemCount],
+  );
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(max-width: 639px)');
@@ -103,14 +130,32 @@ export function FannedCardStack({
     return () => mediaQuery.removeEventListener('change', handleChange);
   }, []);
 
-  if (items.length === 0) return null;
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage || itemCount <= 1) return;
 
-  const clampedIndex = activeIndex % items.length;
+    const handleWheel = (event: WheelEvent) => {
+      const primaryDelta =
+        Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+
+      if (Math.abs(primaryDelta) < WHEEL_THRESHOLD) return;
+
+      event.preventDefault();
+      const now = performance.now();
+      if (now < wheelLockUntilRef.current) return;
+
+      wheelLockUntilRef.current = now + WHEEL_COOLDOWN_MS;
+      moveBy(primaryDelta > 0 ? 1 : -1);
+    };
+
+    stage.addEventListener('wheel', handleWheel, { passive: false });
+    return () => stage.removeEventListener('wheel', handleWheel);
+  }, [itemCount, moveBy]);
+
+  if (itemCount === 0) return null;
+
+  const clampedIndex = activeIndex % itemCount;
   const activeItem = items[clampedIndex];
-
-  const moveBy = (delta: -1 | 1) => {
-    setActiveIndex((prev) => (prev + delta + items.length) % items.length);
-  };
 
   const handleDeckKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key === 'ArrowRight') {
@@ -122,36 +167,52 @@ export function FannedCardStack({
     }
   };
 
+  const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    if (itemCount <= 1 || event.button !== 0) return;
+    dragStartXRef.current = event.clientX;
+    didDragRef.current = false;
+    setIsDragging(true);
+  };
+
+  const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    if (dragStartXRef.current === null) return;
+    const deltaX = event.clientX - dragStartXRef.current;
+    if (Math.abs(deltaX) >= DRAG_THRESHOLD_PX) {
+      didDragRef.current = true;
+      moveBy(deltaX < 0 ? 1 : -1);
+      dragStartXRef.current = event.clientX;
+    }
+  };
+
+  const handlePointerEnd = () => {
+    dragStartXRef.current = null;
+    setIsDragging(false);
+  };
+
   return (
     <div
       tabIndex={0}
       onKeyDown={handleDeckKeyDown}
       role="region"
       aria-roledescription="carousel"
-      aria-label="Project showcase deck, use left and right arrow keys to browse"
-      className="relative overflow-hidden rounded-[22px] bg-zinc-950 text-white px-4 py-10 sm:px-8 sm:py-12 focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-neu-accent"
+      aria-label="Project showcase deck, scroll, drag, or use left and right arrow keys to browse"
+      className="relative overflow-x-clip py-4 sm:py-6 text-neu-ink rounded-[22px]"
     >
-      {/* Ambient blurred backdrop synced to active center card */}
-      {!brokenImages[activeItem.id] && (
-        <img
-          src={activeItem.image}
-          alt=""
-          aria-hidden="true"
-          width={640}
-          height={400}
-          decoding="async"
-          className="pointer-events-none absolute inset-0 w-full h-full object-cover scale-110 blur-3xl opacity-20 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-        />
-      )}
+      {/* Fanned arc card stage directly on page background */}
       <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-linear-to-b from-zinc-950/65 via-zinc-950/25 to-zinc-950/95"
-      />
-
-      {/* Fanned arc card stage */}
-      <div className="relative z-10 h-[220px] sm:h-[310px] md:h-[330px] flex items-center justify-center">
+        ref={stageRef}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerEnd}
+        onPointerCancel={handlePointerEnd}
+        onPointerLeave={handlePointerEnd}
+        style={{ touchAction: 'pan-y' }}
+        className={`relative z-10 h-[240px] sm:h-[320px] md:h-[345px] flex items-center justify-center select-none ${
+          itemCount > 1 ? (isDragging ? 'cursor-grabbing' : 'cursor-grab') : ''
+        }`}
+      >
         {items.map((item, index) => {
-          const offset = getCircularOffset(index, clampedIndex, items.length);
+          const offset = getCircularOffset(index, clampedIndex, itemCount);
           const { visible, style } = getCardPresentation(offset, isCompact);
           const isActive = offset === 0;
           const isBroken = Boolean(brokenImages[item.id]);
@@ -167,6 +228,10 @@ export function FannedCardStack({
                 isActive ? `Open details for ${item.title}` : `Focus project ${item.title}`
               }
               onClick={() => {
+                if (didDragRef.current) {
+                  didDragRef.current = false;
+                  return;
+                }
                 if (isActive) {
                   onSelect?.(item);
                 } else {
@@ -174,13 +239,9 @@ export function FannedCardStack({
                 }
               }}
               style={style}
-              className={`absolute w-[170px] h-[170px] sm:w-[290px] sm:h-[235px] md:w-[330px] md:h-[250px] rounded-2xl overflow-hidden bg-zinc-900 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              className={`absolute w-[170px] h-[170px] sm:w-[290px] sm:h-[235px] md:w-[330px] md:h-[250px] rounded-2xl overflow-hidden bg-neu-inset transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 visible ? 'pointer-events-auto' : 'pointer-events-none'
-              } ${
-                isActive
-                  ? 'border border-white/35 shadow-2xl shadow-black/60'
-                  : 'border border-white/15 hover:border-white/30'
-              }`}
+              } ${isActive ? 'neu-raised-elevated' : 'neu-raised-sm'}`}
             >
               {!isBroken ? (
                 <img
@@ -190,15 +251,16 @@ export function FannedCardStack({
                   height={480}
                   loading="lazy"
                   decoding="async"
+                  draggable={false}
                   onError={() => setBrokenImages((prev) => ({ ...prev, [item.id]: true }))}
                   className="w-full h-full object-cover"
                 />
               ) : (
-                <div className="w-full h-full flex flex-col items-center justify-center px-4 text-center bg-zinc-900">
-                  <span className="font-display font-semibold text-sm text-white">
+                <div className="w-full h-full flex flex-col items-center justify-center px-4 text-center bg-neu-inset">
+                  <span className="font-display font-semibold text-sm text-neu-ink">
                     {item.title}
                   </span>
-                  <span className="text-xs text-zinc-400 mt-1">Preview unavailable</span>
+                  <span className="text-xs text-neu-muted mt-1">Preview unavailable</span>
                 </div>
               )}
 
@@ -214,76 +276,49 @@ export function FannedCardStack({
         })}
       </div>
 
-      {/* Active card info, deck controls, and high-contrast pill CTA */}
+      {/* Active card title and Before / Next controls */}
       <div className="relative z-10 mt-6 sm:mt-8 flex flex-col items-center text-center gap-4">
         <div className="max-w-xl px-2">
           {activeItem.subtitle && (
-            <p className="font-display font-semibold text-xs sm:text-sm text-zinc-300 mb-1">
+            <p className="font-display font-semibold text-xs sm:text-sm text-neu-accent mb-1">
               {activeItem.subtitle}
             </p>
           )}
-          <h3 className="font-display font-bold text-xl sm:text-2xl md:text-3xl leading-snug text-white">
+          <h3 className="font-display font-bold text-xl sm:text-2xl md:text-3xl leading-snug text-neu-ink">
             {activeItem.title}
           </h3>
         </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          {items.length > 1 && (
+        {itemCount > 1 && (
+          <div className="flex items-center justify-center gap-4">
             <button
               type="button"
               onClick={() => moveBy(-1)}
               aria-label="Previous project"
-              className="size-11 rounded-full border border-white/20 bg-zinc-900/80 text-white hover:bg-zinc-800 active:scale-95 inline-flex items-center justify-center transition-all"
+              className="neu-btn size-11 rounded-[14px] inline-flex items-center justify-center text-neu-ink"
             >
               <ChevronLeftIcon className="size-5 shrink-0" size={20} />
             </button>
-          )}
 
-          <button
-            type="button"
-            onClick={() => onSelect?.(activeItem)}
-            className="min-h-12 pl-6 pr-2.5 py-2 rounded-full bg-white text-zinc-950 hover:bg-zinc-200 active:scale-95 inline-flex items-center gap-3 font-display font-semibold text-sm sm:text-base transition-all"
-          >
-            <span>{ctaLabel}</span>
-            <span
-              className="size-8 rounded-full bg-zinc-950 text-white inline-flex items-center justify-center shrink-0"
-              aria-hidden="true"
-            >
-              <svg
-                width={15}
-                height={15}
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M5 12h14" />
-                <path d="m12 5 7 7-7 7" />
-              </svg>
+            <span className="neu-inset-sm px-4 py-2 rounded-[12px] text-xs sm:text-sm font-display font-semibold text-neu-secondary tabular-nums">
+              {clampedIndex + 1} / {itemCount}
             </span>
-          </button>
 
-          {items.length > 1 && (
             <button
               type="button"
               onClick={() => moveBy(1)}
               aria-label="Next project"
-              className="size-11 rounded-full border border-white/20 bg-zinc-900/80 text-white hover:bg-zinc-800 active:scale-95 inline-flex items-center justify-center transition-all"
+              className="neu-btn size-11 rounded-[14px] inline-flex items-center justify-center text-neu-ink"
             >
               <ChevronRightIcon className="size-5 shrink-0" size={20} />
             </button>
-          )}
-        </div>
-
-        {items.length > 1 && (
-          <p className="text-xs font-medium text-zinc-400 tabular-nums">
-            {clampedIndex + 1} / {items.length} · click side cards or press arrow keys
-          </p>
+          </div>
         )}
+
+        <p className="text-xs font-medium text-neu-muted">
+          Click center card for details · scroll, drag, or use arrow keys
+        </p>
       </div>
     </div>
   );
 }
-

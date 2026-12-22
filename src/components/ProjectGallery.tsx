@@ -316,15 +316,12 @@ export function ProjectGallery({
               )}
             </div>
           ) : (
-            <div className="neu-raised rounded-[26px] p-2 sm:p-2.5">
-              <FannedCardStack
-                key={activeCategory}
-                items={fannedItems}
-                initialIndex={0}
-                ctaLabel="Inspect Project Details"
-                onSelect={handleSelectFannedItem}
-              />
-            </div>
+            <FannedCardStack
+              key={activeCategory}
+              items={fannedItems}
+              initialIndex={0}
+              onSelect={handleSelectFannedItem}
+            />
           )}
         </div>
       </div>
