@@ -23,6 +23,7 @@ export default function App() {
 
       <Navbar
         brandInitials={portfolio.profile.initials}
+        brandLogoUrl={portfolio.profile.brandLogoUrl}
         brandName={portfolio.profile.lastName}
         navItems={portfolio.profile.navItems}
         theme={theme}

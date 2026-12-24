@@ -1,40 +1,69 @@
 <!doctype html>
 <html lang="en" data-theme="light">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/nandaarjuna.me/logo/logoProfile_noBg.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Portfolio of Muhammad Nandaarjuna F., Fullstack Web Developer and Data Science practitioner."
-    />
-    <title>Muhammad Nandaarjuna F. | Portfolio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Work+Sans:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <script>
-      (function () {
+
+<head>
+  <meta charset="UTF-8" />
+  <link id="favicon" rel="icon" type="image/jpeg" href="/nandaarjuna.me/logo/logo_profile.jpeg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Portfolio of Muhammad Nandaarjuna F., Fullstack Web Developer and Data Science practitioner." />
+  <title>Muhammad Nandaarjuna F. | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Work+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('nanda-theme');
+        var mode =
+          saved === 'dark' || saved === 'light'
+            ? saved
+            : window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+        document.documentElement.dataset.theme = mode;
+        document.documentElement.style.colorScheme = mode;
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+    (function () {
+      var img = new Image();
+      img.onload = function () {
         try {
-          var saved = localStorage.getItem('nanda-theme');
-          var mode =
-            saved === 'dark' || saved === 'light'
-              ? saved
-              : window.matchMedia('(prefers-color-scheme: dark)').matches
-                ? 'dark'
-                : 'light';
-          document.documentElement.dataset.theme = mode;
-          document.documentElement.style.colorScheme = mode;
+          var size = 128;
+          var canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          var ctx = canvas.getContext('2d');
+          if (!ctx) return;
+          ctx.beginPath();
+          ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
+          ctx.closePath();
+          ctx.clip();
+          var zoom = 1.18;
+          var drawSize = size * zoom;
+          var offset = (size - drawSize) / 2;
+          ctx.drawImage(img, offset, offset, drawSize, drawSize);
+          var link = document.getElementById('favicon');
+          if (link) {
+            link.setAttribute('type', 'image/png');
+            link.setAttribute('href', canvas.toDataURL('image/png'));
+          }
         } catch (e) {
-          document.documentElement.dataset.theme = 'light';
+          // Keep static JPEG favicon fallback on canvas error.
         }
-      })();
-    </script>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+      };
+      img.src = '/nandaarjuna.me/logo/logo_profile.jpeg';
+    })();
+  </script>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+
 </html>

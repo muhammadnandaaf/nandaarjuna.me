@@ -1,10 +1,11 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import type { ThemeMode } from '../controllers/useThemeController';
 import type { NavItem } from '../models/profile';
 import { CloseIcon, MenuIcon, MoonIcon, SunIcon } from './Icons';
 
 interface NavbarProps {
   brandInitials: string;
+  brandLogoUrl?: string;
   brandName: string;
   navItems: readonly NavItem[];
   theme: ThemeMode;
@@ -16,6 +17,7 @@ interface NavbarProps {
 
 export function Navbar({
   brandInitials,
+  brandLogoUrl,
   brandName,
   navItems,
   theme,
@@ -24,6 +26,7 @@ export function Navbar({
   onToggleMobileMenu,
   onCloseMobileMenu,
 }: NavbarProps) {
+  const [logoFailed, setLogoFailed] = useState(false);
   useEffect(() => {
     if (!mobileMenuOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
@@ -45,10 +48,22 @@ export function Navbar({
             className="flex items-center gap-3 min-h-11 pr-2 rounded-[14px] text-neu-ink hover:text-neu-accent transition-colors"
           >
             <span
-              className="neu-inset-sm size-9 rounded-[10px] flex items-center justify-center font-display font-bold text-sm text-neu-accent shrink-0"
+              className="neu-inset-sm size-10 rounded-full p-0.5 overflow-hidden flex items-center justify-center font-display font-bold text-sm text-neu-accent shrink-0"
               aria-hidden="true"
             >
-              {brandInitials}
+              {brandLogoUrl && !logoFailed ? (
+                <img
+                  src={brandLogoUrl}
+                  alt=""
+                  width={36}
+                  height={36}
+                  decoding="async"
+                  onError={() => setLogoFailed(true)}
+                  className="w-full h-full object-cover rounded-full scale-110"
+                />
+              ) : (
+                brandInitials
+              )}
             </span>
             <span className="font-display font-bold text-sm sm:text-base tracking-tight truncate">
               {brandName}
