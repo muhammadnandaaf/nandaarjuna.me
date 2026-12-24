@@ -192,6 +192,25 @@ export function ChevronRightIcon({ className = 'size-5', size = 20 }: IconProps)
   );
 }
 
+export function ChevronDownIcon({ className = 'size-5', size = 20 }: IconProps) {
+  return (
+    <svg
+      className={className}
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  );
+}
+
 export function PauseIcon({ className = 'size-4', size = 16 }: IconProps) {
   return (
     <svg

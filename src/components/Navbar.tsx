@@ -48,18 +48,18 @@ export function Navbar({
             className="flex items-center gap-3 min-h-11 pr-2 rounded-[14px] text-neu-ink hover:text-neu-accent transition-colors"
           >
             <span
-              className="neu-inset-sm size-10 rounded-full p-0.5 overflow-hidden flex items-center justify-center font-display font-bold text-sm text-neu-accent shrink-0"
+              className="neu-inset-sm size-11 rounded-full overflow-hidden flex items-center justify-center font-display font-bold text-sm text-neu-accent shrink-0"
               aria-hidden="true"
             >
               {brandLogoUrl && !logoFailed ? (
                 <img
                   src={brandLogoUrl}
                   alt=""
-                  width={36}
-                  height={36}
+                  width={44}
+                  height={44}
                   decoding="async"
                   onError={() => setLogoFailed(true)}
-                  className="w-full h-full object-cover rounded-full scale-110"
+                  className="w-full h-full object-cover object-center rounded-full scale-[1.75]"
                 />
               ) : (
                 brandInitials

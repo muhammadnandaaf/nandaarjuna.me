@@ -43,10 +43,11 @@
           ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
           ctx.closePath();
           ctx.clip();
-          var zoom = 1.18;
+          var zoom = 1.75;
           var drawSize = size * zoom;
-          var offset = (size - drawSize) / 2;
-          ctx.drawImage(img, offset, offset, drawSize, drawSize);
+          var offsetX = (size - drawSize) / 2;
+          var offsetY = (size - drawSize) / 2 - size * 0.04;
+          ctx.drawImage(img, offsetX, offsetY, drawSize, drawSize);
           var link = document.getElementById('favicon');
           if (link) {
             link.setAttribute('type', 'image/png');

@@ -1,8 +1,17 @@
+import type { SystemAccent } from '../components/ExpandingSystemPanels';
+
 export interface ExperienceHighlight {
+  id: string;
+  shortName: string;
   name: string;
+  category: string;
   summary: string;
+  techStack: readonly string[];
+  accent: SystemAccent;
   logoUrl?: string;
   url?: string;
+  isInternal?: boolean;
+  bullets?: readonly string[];
 }
 
 export interface ExperiencePhoto {
@@ -36,38 +45,88 @@ export const workExperiencesData: readonly WorkExperienceItem[] = [
       'Full-stack engineer developing core enterprise applications, automated operational systems, and real-time dashboards for shipyard and corporate teams.',
     highlights: [
       {
+        id: 'gams',
+        shortName: 'GA-MS',
         name: 'GA-MS (Management System)',
+        category: 'Enterprise Asset Lifecycle',
         summary:
-          'Enterprise asset lifecycle platform with UUIDv4 QR tracking, signed-URL multi-tier approvals, and real-time WebSocket alerts (Laravel Reverb + Vue.js 3).',
+          'Architected an enterprise asset lifecycle platform featuring QR Code tracking with UUIDv4, multi-tier approval workflows via signed URLs, and real-time WebSocket alerts.',
+        techStack: ['Laravel', 'Vue.js 3', 'Reverb', 'MySQL'],
+        accent: 'blue',
         logoUrl: '/nandaarjuna.me/work_section/menumbar_kaltim/favicon-ga.ico',
         url: 'https://gams-mk.menumbarkaltim.com/',
+        isInternal: true,
+        bullets: [
+          'UUIDv4 QR Code tracking for corporate assets & vehicles',
+          'Signed-URL multi-tier approval workflows with Reverb alerts',
+        ],
       },
       {
+        id: 'hse',
+        shortName: 'HSE-MK',
         name: 'HSE-MK (K3LH Digital Portal)',
+        category: 'Health, Safety & Environment',
         summary:
-          'Laravel 12 + Vue 3 (Inertia.js) portal for HSE documentation, safety workflows, Axweb2 integration, and Blade PDF reporting.',
+          'Modern Laravel 12 (PHP 8.4) and Vue 3 + Inertia.js monolith for HSE department operations with Axweb2 auth integration, Reverb alerts, and Blade PDF reporting.',
+        techStack: ['Laravel 12', 'Vue.js 3', 'Inertia.js', 'Reverb'],
+        accent: 'emerald',
         logoUrl: '/nandaarjuna.me/work_section/menumbar_kaltim/logo-hse2.jpg',
         url: 'https://hse-mk.menumbarkaltim.com/login',
+        isInternal: true,
+        bullets: [
+          'Domain-organized VILT modules (Auth, SPL, Investigation)',
+          'K3LH attachment storage, Supervisor queues & Blade PDF export',
+        ],
       },
       {
+        id: 'efile',
+        shortName: 'E-File',
         name: 'E-File (Workforce Management)',
+        category: 'Enterprise HR & Attendance',
         summary:
-          'Digitized HR attendance, leave, overtime, and compensatory holiday tracking using Laravel 7 and CodeIgniter 3.',
+          'Digitized complex HR workflows including attendance, leave applications, overtime permits, and compensatory holiday tracking across departments.',
+        techStack: ['Laravel 7', 'CodeIgniter 3', 'MySQL'],
+        accent: 'cyan',
         logoUrl: '/nandaarjuna.me/work_section/menumbar_kaltim/favicon.png',
         url: 'https://efile.menumbarkaltim.com/app',
+        isInternal: true,
+        bullets: [
+          'Attendance, leave, overtime & compensatory holiday tracking',
+          'PKWT monitoring, SOP portal & department KPI dashboards',
+        ],
       },
       {
+        id: 'axweb',
+        shortName: 'AxWeb',
         name: 'AxWeb (Vessel Operations)',
+        category: 'Shipyard Docking & Tracking',
         summary:
-          'Dedicated web system documenting vessel lifecycles from docking to undocking with a real-time tracking dashboard.',
+          'Built a dedicated web system to document vessel lifecycles from docking to undocking, featuring a real-time operational tracking dashboard.',
+        techStack: ['Laravel', 'JavaScript', 'MySQL', 'Apache'],
+        accent: 'rose',
         logoUrl: '/nandaarjuna.me/work_section/menumbar_kaltim/logo.png',
         url: 'https://axweb2-mk.menumbarkaltim.com/',
+        isInternal: true,
+        bullets: [
+          'End-to-end vessel docking to undocking lifecycle logs',
+          'Real-time shipyard operational status dashboard',
+        ],
       },
       {
+        id: 'tlbot',
+        shortName: 'TL-Bot',
         name: 'Automated Notification System',
+        category: 'Real-Time Approval Bot',
         summary:
-          'Python Telegram bot streamlining real-time document approval notifications and delivery logs.',
+          'Developed an automated Python Telegram bot to streamline real-time document approval notifications and maintain searchable delivery logs.',
+        techStack: ['Python', 'Telegram API', 'MySQL'],
+        accent: 'cyan',
         url: 'https://tl-bot.menumbarkaltim.com/logs',
+        isInternal: true,
+        bullets: [
+          'Instant Telegram dispatch for E-File approval requests',
+          'Searchable chat delivery log console & status auditing',
+        ],
       },
     ],
     techStack: [
@@ -99,4 +158,3 @@ export const workExperiencesData: readonly WorkExperienceItem[] = [
     ],
   },
 ];
-

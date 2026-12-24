@@ -38,9 +38,9 @@ export function Hero({ profile, onPreviewAvatar }: HeroProps) {
             <a
               href={profile.cvUrl}
               download="Muhammad-Nandaarjuna-F-CV.pdf"
-              className="neu-accent-cta min-h-12 px-7 py-3 rounded-[14px] inline-flex items-center justify-center font-display font-semibold text-sm sm:text-base"
+              className="neu-accent-cta min-h-12 px-7 py-3 rounded-[14px] inline-flex items-center justify-center gap-2.5 font-display font-semibold text-sm sm:text-base"
             >
-              <DownloadIcon className="size-4 text-neu-accent shrink-0" size={16} />
+              <DownloadIcon className="size-4 shrink-0" size={16} />
               <span>Resume</span>
             </a>
             <a
