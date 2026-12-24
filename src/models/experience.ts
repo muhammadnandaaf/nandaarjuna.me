@@ -1,10 +1,9 @@
-import type { SystemAccent } from '../components/ExpandingSystemPanels';
+import type { SystemAccent } from '../components/ExpandableMorphingRows';
 
 export interface ExperienceHighlight {
   id: string;
-  shortName: string;
   name: string;
-  category: string;
+  shortTagline: string;
   summary: string;
   techStack: readonly string[];
   accent: SystemAccent;
@@ -46,13 +45,12 @@ export const workExperiencesData: readonly WorkExperienceItem[] = [
     highlights: [
       {
         id: 'gams',
-        shortName: 'GA-MS',
         name: 'GA-MS (Management System)',
-        category: 'Enterprise Asset Lifecycle',
+        shortTagline: 'Enterprise Asset Lifecycle & QR Tracking',
         summary:
           'Architected an enterprise asset lifecycle platform featuring QR Code tracking with UUIDv4, multi-tier approval workflows via signed URLs, and real-time WebSocket alerts.',
-        techStack: ['Laravel', 'Vue.js 3', 'Reverb', 'MySQL'],
-        accent: 'blue',
+        techStack: ['Laravel', 'Vue.js 3', 'Laravel Reverb', 'MySQL'],
+        accent: 'gams',
         logoUrl: '/nandaarjuna.me/work_section/menumbar_kaltim/favicon-ga.ico',
         url: 'https://gams-mk.menumbarkaltim.com/',
         isInternal: true,
@@ -63,13 +61,12 @@ export const workExperiencesData: readonly WorkExperienceItem[] = [
       },
       {
         id: 'hse',
-        shortName: 'HSE-MK',
         name: 'HSE-MK (K3LH Digital Portal)',
-        category: 'Health, Safety & Environment',
+        shortTagline: 'Safety Documentation & VILT Portal',
         summary:
           'Modern Laravel 12 (PHP 8.4) and Vue 3 + Inertia.js monolith for HSE department operations with Axweb2 auth integration, Reverb alerts, and Blade PDF reporting.',
-        techStack: ['Laravel 12', 'Vue.js 3', 'Inertia.js', 'Reverb'],
-        accent: 'emerald',
+        techStack: ['Laravel 12', 'Vue.js 3', 'Inertia.js', 'Laravel Reverb'],
+        accent: 'hse',
         logoUrl: '/nandaarjuna.me/work_section/menumbar_kaltim/logo-hse2.jpg',
         url: 'https://hse-mk.menumbarkaltim.com/login',
         isInternal: true,
@@ -80,13 +77,12 @@ export const workExperiencesData: readonly WorkExperienceItem[] = [
       },
       {
         id: 'efile',
-        shortName: 'E-File',
         name: 'E-File (Workforce Management)',
-        category: 'Enterprise HR & Attendance',
+        shortTagline: 'HR Attendance, Leave & Overtime Suite',
         summary:
           'Digitized complex HR workflows including attendance, leave applications, overtime permits, and compensatory holiday tracking across departments.',
         techStack: ['Laravel 7', 'CodeIgniter 3', 'MySQL'],
-        accent: 'cyan',
+        accent: 'efile',
         logoUrl: '/nandaarjuna.me/work_section/menumbar_kaltim/favicon.png',
         url: 'https://efile.menumbarkaltim.com/app',
         isInternal: true,
@@ -97,13 +93,12 @@ export const workExperiencesData: readonly WorkExperienceItem[] = [
       },
       {
         id: 'axweb',
-        shortName: 'AxWeb',
         name: 'AxWeb (Vessel Operations)',
-        category: 'Shipyard Docking & Tracking',
+        shortTagline: 'Shipyard Docking & Vessel Lifecycle',
         summary:
           'Built a dedicated web system to document vessel lifecycles from docking to undocking, featuring a real-time operational tracking dashboard.',
         techStack: ['Laravel', 'JavaScript', 'MySQL', 'Apache'],
-        accent: 'rose',
+        accent: 'axweb',
         logoUrl: '/nandaarjuna.me/work_section/menumbar_kaltim/logo.png',
         url: 'https://axweb2-mk.menumbarkaltim.com/',
         isInternal: true,
@@ -114,13 +109,12 @@ export const workExperiencesData: readonly WorkExperienceItem[] = [
       },
       {
         id: 'tlbot',
-        shortName: 'TL-Bot',
         name: 'Automated Notification System',
-        category: 'Real-Time Approval Bot',
+        shortTagline: 'Real-Time Telegram Approval Bot',
         summary:
           'Developed an automated Python Telegram bot to streamline real-time document approval notifications and maintain searchable delivery logs.',
         techStack: ['Python', 'Telegram API', 'MySQL'],
-        accent: 'cyan',
+        accent: 'efile',
         url: 'https://tl-bot.menumbarkaltim.com/logs',
         isInternal: true,
         bullets: [

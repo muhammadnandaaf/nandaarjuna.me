@@ -1,0 +1,254 @@
+'use client';
+
+import { useRef, useState, type KeyboardEvent } from 'react';
+import { ChevronDownIcon, ExternalLinkIcon, LockIcon } from './Icons';
+
+export type SystemAccent = 'gams' | 'hse' | 'efile' | 'axweb';
+
+export interface SystemItem {
+  id: string;
+  title: string;
+  shortTagline: string;
+  description: string;
+  highlights?: string[];
+  techStack: string[];
+  logoUrl?: string;
+  accent: SystemAccent;
+  websiteUrl?: string;
+  isInternal?: boolean;
+}
+
+export interface ExpandableMorphingRowsProps {
+  items: SystemItem[];
+  defaultOpenId?: string | null;
+  allowMultiple?: boolean;
+  onPreviewClick?: (item: SystemItem) => void;
+}
+
+function getInitialOpenIds(items: SystemItem[], defaultOpenId?: string | null): string[] {
+  if (defaultOpenId === null || items.length === 0) return [];
+  if (defaultOpenId && items.some((item) => item.id === defaultOpenId)) {
+    return [defaultOpenId];
+  }
+  return [items[0].id];
+}
+
+export function ExpandableMorphingRows({
+  items,
+  defaultOpenId,
+  allowMultiple = false,
+  onPreviewClick,
+}: ExpandableMorphingRowsProps) {
+  const [openIds, setOpenIds] = useState<string[]>(() => getInitialOpenIds(items, defaultOpenId));
+  const [brokenLogos, setBrokenLogos] = useState<Record<string, boolean>>({});
+  const triggerRefs = useRef<Array<HTMLButtonElement | null>>([]);
+
+  if (items.length === 0) return null;
+
+  const toggleItem = (id: string) => {
+    setOpenIds((prev) => {
+      const isCurrentlyOpen = prev.includes(id);
+      if (allowMultiple) {
+        return isCurrentlyOpen ? prev.filter((openId) => openId !== id) : [...prev, id];
+      }
+      return isCurrentlyOpen ? [] : [id];
+    });
+  };
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    let nextIndex = index;
+    if (event.key === 'ArrowDown') nextIndex = (index + 1) % items.length;
+    else if (event.key === 'ArrowUp') nextIndex = (index - 1 + items.length) % items.length;
+    else if (event.key === 'Home') nextIndex = 0;
+    else if (event.key === 'End') nextIndex = items.length - 1;
+    else return;
+
+    event.preventDefault();
+    triggerRefs.current[nextIndex]?.focus();
+  };
+
+  return (
+    <div className="flex flex-col gap-3 w-full">
+      {items.map((item, index) => {
+        const isOpen = openIds.includes(item.id);
+        const panelId = `morphing-system-panel-${item.id}`;
+        const triggerId = `morphing-system-trigger-${item.id}`;
+        const initials = item.title
+          .split(/\s+/)
+          .filter(Boolean)
+          .slice(0, 2)
+          .map((word) => word[0]?.toUpperCase() ?? '')
+          .join('');
+        const showLogo = Boolean(item.logoUrl && !brokenLogos[item.id]);
+
+        return (
+          <div
+            key={item.id}
+            data-accent={item.accent}
+            className={`relative overflow-hidden transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+              isOpen
+                ? 'my-1 rounded-2xl neu-raised-elevated'
+                : 'rounded-xl neu-interactive'
+            }`}
+          >
+            <button
+              ref={(el) => {
+                triggerRefs.current[index] = el;
+              }}
+              id={triggerId}
+              type="button"
+              aria-expanded={isOpen}
+              aria-controls={panelId}
+              onClick={() => toggleItem(item.id)}
+              onKeyDown={(event) => handleKeyDown(event, index)}
+              className="w-full min-h-16 px-4 py-3.5 flex items-center justify-between gap-3 text-left rounded-[inherit]"
+            >
+              <div className="flex items-center gap-3.5 min-w-0">
+                <span
+                  className={`size-10 rounded-full overflow-hidden shrink-0 bg-neu-icon-plate p-1 flex items-center justify-center transition-transform duration-300 motion-reduce:transition-none ${
+                    isOpen ? 'scale-105' : ''
+                  }`}
+                >
+                  {showLogo ? (
+                    <img
+                      src={item.logoUrl}
+                      alt=""
+                      aria-hidden="true"
+                      width={32}
+                      height={32}
+                      loading="lazy"
+                      decoding="async"
+                      onError={() => setBrokenLogos((prev) => ({ ...prev, [item.id]: true }))}
+                      className="w-full h-full object-contain rounded-full"
+                    />
+                  ) : (
+                    <span
+                      className="font-display font-bold text-xs text-zinc-900"
+                      aria-hidden="true"
+                    >
+                      {initials}
+                    </span>
+                  )}
+                </span>
+
+                <div className="min-w-0">
+                  <span
+                    className={`block font-display font-semibold text-sm sm:text-base leading-snug transition-colors ${
+                      isOpen ? 'text-neu-accent' : 'text-neu-ink'
+                    }`}
+                  >
+                    {item.title}
+                  </span>
+                  <span className="block text-xs sm:text-sm text-neu-muted truncate">
+                    {item.shortTagline}
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2 shrink-0">
+                {item.techStack.slice(0, 2).map((tech) => (
+                  <span
+                    key={tech}
+                    className={`hidden md:inline-flex text-[11px] font-medium px-2.5 py-0.5 rounded-full neu-inset-sm text-neu-secondary transition-opacity duration-200 motion-reduce:transition-none ${
+                      isOpen ? 'opacity-0 pointer-events-none' : 'opacity-100'
+                    }`}
+                  >
+                    {tech}
+                  </span>
+                ))}
+
+                <span
+                  className={`size-8 rounded-full inline-flex items-center justify-center shrink-0 transition-all duration-300 motion-reduce:transition-none ${
+                    isOpen ? 'neu-inset-sm text-neu-accent' : 'neu-raised-sm text-neu-secondary'
+                  }`}
+                  aria-hidden="true"
+                >
+                  <ChevronDownIcon
+                    className={`size-4 transition-transform duration-300 motion-reduce:transition-none ${
+                      isOpen ? 'rotate-180' : ''
+                    }`}
+                    size={16}
+                  />
+                </span>
+              </div>
+            </button>
+
+            <div
+              id={panelId}
+              role="region"
+              aria-labelledby={triggerId}
+              aria-hidden={!isOpen}
+              className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+              }`}
+            >
+              <div className="overflow-hidden">
+                <div className="px-4 pb-5 pt-1 sm:pl-[70px] space-y-4">
+                  <p className="text-xs sm:text-sm text-neu-secondary leading-relaxed">
+                    {item.description}
+                  </p>
+
+                  {item.highlights && item.highlights.length > 0 && (
+                    <ul className="list-disc pl-4 space-y-1.5 text-xs sm:text-sm text-neu-secondary marker:text-neu-accent">
+                      {item.highlights.map((bullet) => (
+                        <li key={bullet}>{bullet}</li>
+                      ))}
+                    </ul>
+                  )}
+
+                  <div className="flex flex-wrap gap-2">
+                    {item.techStack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="neu-inset-sm px-2.5 py-1 rounded-[10px] text-xs font-medium text-neu-secondary"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                    {item.isInternal ? (
+                      <span className="neu-inset-sm px-2.5 py-1 rounded-[10px] inline-flex items-center gap-1.5 text-xs font-medium text-neu-muted">
+                        <LockIcon className="size-3.5 shrink-0" size={14} />
+                        <span>Internal Portal</span>
+                      </span>
+                    ) : (
+                      <span />
+                    )}
+
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      {onPreviewClick && (
+                        <button
+                          type="button"
+                          tabIndex={isOpen ? 0 : -1}
+                          onClick={() => onPreviewClick(item)}
+                          className="neu-btn min-h-11 px-4 rounded-[12px] inline-flex items-center justify-center font-display font-semibold text-xs text-neu-ink"
+                        >
+                          View Details
+                        </button>
+                      )}
+
+                      {item.websiteUrl && (
+                        <a
+                          href={item.websiteUrl}
+                          tabIndex={isOpen ? 0 : -1}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="neu-btn min-h-11 px-4 rounded-[12px] inline-flex items-center justify-center gap-1.5 font-display font-semibold text-xs text-neu-ink"
+                        >
+                          <span>Visit Website</span>
+                          <ExternalLinkIcon className="size-3.5 shrink-0" size={14} />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}

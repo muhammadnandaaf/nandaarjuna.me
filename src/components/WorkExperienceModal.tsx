@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { WorkExperienceItem } from '../models/experience';
 import { getTechLogoUrl } from '../models/project';
-import { ExpandingSystemPanels, type SystemItem } from './ExpandingSystemPanels';
+import { ExpandableMorphingRows, type SystemItem } from './ExpandableMorphingRows';
 import { CloseIcon } from './Icons';
 
 interface WorkExperienceModalProps {
@@ -24,16 +24,15 @@ export function WorkExperienceModal({ experience, onClose }: WorkExperienceModal
 
   const systemItems: SystemItem[] = experience.highlights.map((item) => ({
     id: item.id,
-    shortName: item.shortName,
     title: item.name,
-    category: item.category,
+    shortTagline: item.shortTagline,
     description: item.summary,
+    highlights: item.bullets ? [...item.bullets] : undefined,
     techStack: [...item.techStack],
     logoUrl: item.logoUrl,
     accent: item.accent,
     websiteUrl: item.url,
     isInternal: item.isInternal,
-    highlights: item.bullets ? [...item.bullets] : undefined,
   }));
 
   useEffect(() => {
@@ -87,9 +86,9 @@ export function WorkExperienceModal({ experience, onClose }: WorkExperienceModal
         role="dialog"
         aria-modal="true"
         aria-labelledby="experience-modal-title"
-        className="neu-modal-enter neu-raised-elevated w-full max-w-6xl max-h-[92dvh] overflow-y-auto rounded-[26px] p-6 sm:p-8 lg:p-10 space-y-8"
+        className="neu-modal-enter neu-raised-elevated w-full max-w-5xl max-h-[90dvh] overflow-y-auto rounded-[26px] p-6 sm:p-8 lg:p-10"
       >
-        <div className="flex items-start justify-between gap-4">
+        <div className="flex items-start justify-between gap-4 mb-6">
           <div className="flex flex-col sm:flex-row sm:items-center gap-4 min-w-0">
             {!logoFailed && (
               <div className="neu-inset-sm rounded-[14px] p-2 shrink-0 self-start">
@@ -133,61 +132,61 @@ export function WorkExperienceModal({ experience, onClose }: WorkExperienceModal
           </button>
         </div>
 
-        <p className="text-sm sm:text-base text-neu-secondary leading-relaxed max-w-3xl">
+        <p className="text-sm sm:text-base text-neu-secondary leading-relaxed mb-8 max-w-3xl">
           {experience.summary}
         </p>
 
-        {/* Full-width Expanding Horizontal Panels (Flex Accordion) */}
-        <section aria-labelledby="experience-systems-heading">
-          <h3
-            id="experience-systems-heading"
-            className="font-display font-semibold text-sm text-neu-ink mb-3"
-          >
-            Key Systems &amp; Achievements
-          </h3>
-          <ExpandingSystemPanels items={systemItems} defaultActiveId={systemItems[0]?.id} />
-        </section>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="lg:col-span-7 flex flex-col gap-6 min-w-0">
+            <section aria-labelledby="experience-systems-heading">
+              <h3
+                id="experience-systems-heading"
+                className="font-display font-semibold text-sm text-neu-ink mb-3"
+              >
+                Key Systems &amp; Achievements
+              </h3>
+              <ExpandableMorphingRows items={systemItems} defaultOpenId={systemItems[0]?.id} />
+            </section>
 
-        {/* Core Stack + Work Gallery */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pt-2">
-          <div className="lg:col-span-7 flex flex-col gap-4 min-w-0">
-            <h3 className="font-display font-semibold text-sm text-neu-ink">Core Stack</h3>
-            <div className="flex flex-wrap gap-2">
-              {experience.techStack.map((tech) => (
-                <span
-                  key={tech}
-                  className="neu-inset-sm px-2.5 py-1.5 rounded-[10px] inline-flex items-center gap-2 text-xs font-medium text-neu-secondary"
-                >
-                  {!brokenIcons[tech] && (
-                    <span className="size-5 rounded-[6px] bg-neu-icon-plate inline-flex items-center justify-center shrink-0">
-                      <img
-                        src={getTechLogoUrl(tech)}
-                        alt=""
-                        aria-hidden="true"
-                        width={14}
-                        height={14}
-                        loading="lazy"
-                        decoding="async"
-                        onError={() => setBrokenIcons((prev) => ({ ...prev, [tech]: true }))}
-                        className="size-3.5 object-contain"
-                      />
-                    </span>
-                  )}
-                  <span>{tech}</span>
-                </span>
-              ))}
+            <div>
+              <h3 className="font-display font-semibold text-sm text-neu-ink mb-3">Core Stack</h3>
+              <div className="flex flex-wrap gap-2">
+                {experience.techStack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="neu-inset-sm px-2.5 py-1.5 rounded-[10px] inline-flex items-center gap-2 text-xs font-medium text-neu-secondary"
+                  >
+                    {!brokenIcons[tech] && (
+                      <span className="size-5 rounded-[6px] bg-neu-icon-plate inline-flex items-center justify-center shrink-0">
+                        <img
+                          src={getTechLogoUrl(tech)}
+                          alt=""
+                          aria-hidden="true"
+                          width={14}
+                          height={14}
+                          loading="lazy"
+                          decoding="async"
+                          onError={() => setBrokenIcons((prev) => ({ ...prev, [tech]: true }))}
+                          className="size-3.5 object-contain"
+                        />
+                      </span>
+                    )}
+                    <span>{tech}</span>
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
 
           {experience.photos.length > 0 && activePhoto && (
-            <div className="lg:col-span-5 flex flex-col gap-3">
-              <div className="neu-inset rounded-[18px] p-2.5 overflow-hidden aspect-4/3 flex items-center justify-center">
+            <div className="lg:col-span-5 flex flex-col gap-4">
+              <div className="neu-inset rounded-[18px] p-2.5 overflow-hidden aspect-4/5 flex items-center justify-center">
                 {!brokenPhotos[activePhoto.src] ? (
                   <img
                     src={activePhoto.src}
                     alt={activePhoto.alt}
                     width={480}
-                    height={360}
+                    height={600}
                     decoding="async"
                     onError={() =>
                       setBrokenPhotos((prev) => ({ ...prev, [activePhoto.src]: true }))
