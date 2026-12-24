@@ -20,6 +20,7 @@ export interface Profile {
   role: string;
   bio: string;
   email: string;
+  cvUrl: string;
   avatarUrl: string;
   avatarAlt: string;
   copyrightYear: number;
@@ -35,6 +36,7 @@ export const profileData: Profile = {
   role: 'Fullstack Web & Data Science',
   bio: 'Informatics Graduate skilled in data-to-insight ML workflows and full-stack web development. Proficient in the Python data stack (Pandas, Scikit-learn, TensorFlow) for building end-to-end AI solutions, alongside modern web development using Next.js, React, Node.js/Express.js, MongoDB, and PostgreSQL to deliver data-driven, scalable web applications.',
   email: 'muhammadnandaaf@gmail.com',
+  cvUrl: '/nandaarjuna.me/cv.pdf',
   avatarUrl: '/nandaarjuna.me/pp.jpg',
   avatarAlt: 'Portrait of Muhammad Nandaarjuna F.',
   copyrightYear: 2026,

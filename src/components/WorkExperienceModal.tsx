@@ -18,6 +18,7 @@ export function WorkExperienceModal({ experience, onClose }: WorkExperienceModal
   const [logoFailed, setLogoFailed] = useState(false);
   const [brokenPhotos, setBrokenPhotos] = useState<Record<string, boolean>>({});
   const [brokenIcons, setBrokenIcons] = useState<Record<string, boolean>>({});
+  const [brokenSystemLogos, setBrokenSystemLogos] = useState<Record<string, boolean>>({});
 
   const activePhoto = experience.photos[activePhotoIndex] ?? experience.photos[0];
 
@@ -129,33 +130,69 @@ export function WorkExperienceModal({ experience, onClose }: WorkExperienceModal
                 Key Systems &amp; Achievements
               </h3>
               <ul className="space-y-3">
-                {experience.highlights.map((item) => (
-                  <li
-                    key={item.name}
-                    className="neu-inset-sm rounded-[14px] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-                  >
-                    <div className="min-w-0">
-                      <p className="font-display font-semibold text-sm text-neu-ink mb-0.5">
-                        {item.name}
-                      </p>
-                      <p className="text-xs sm:text-sm text-neu-secondary leading-relaxed">
-                        {item.summary}
-                      </p>
-                    </div>
+                {experience.highlights.map((item) => {
+                  const initials = item.name
+                    .split(/\s+/)
+                    .filter(Boolean)
+                    .slice(0, 2)
+                    .map((word) => word[0]?.toUpperCase() ?? '')
+                    .join('');
+                  const showLogo = Boolean(item.logoUrl && !brokenSystemLogos[item.name]);
 
-                    {item.url && (
-                      <a
-                        href={item.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="neu-btn min-h-11 px-3.5 rounded-[12px] inline-flex items-center justify-center gap-1.5 font-display font-semibold text-xs text-neu-ink self-start sm:self-center shrink-0"
-                      >
-                        <span>Visit Website</span>
-                        <ExternalLinkIcon className="size-3.5 shrink-0" size={14} />
-                      </a>
-                    )}
-                  </li>
-                ))}
+                  return (
+                    <li
+                      key={item.name}
+                      className="neu-inset-sm rounded-[14px] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5"
+                    >
+                      <div className="flex items-start gap-3.5 min-w-0">
+                        <div className="size-11 rounded-full overflow-hidden shrink-0 bg-neu-icon-plate p-1 flex items-center justify-center">
+                          {showLogo ? (
+                            <img
+                              src={item.logoUrl}
+                              alt={`${item.name} logo`}
+                              width={36}
+                              height={36}
+                              loading="lazy"
+                              decoding="async"
+                              onError={() =>
+                                setBrokenSystemLogos((prev) => ({ ...prev, [item.name]: true }))
+                              }
+                              className="w-full h-full object-contain rounded-full"
+                            />
+                          ) : (
+                            <span
+                              className="font-display font-bold text-xs text-zinc-900"
+                              aria-hidden="true"
+                            >
+                              {initials}
+                            </span>
+                          )}
+                        </div>
+
+                        <div className="min-w-0">
+                          <p className="font-display font-semibold text-sm text-neu-ink mb-0.5">
+                            {item.name}
+                          </p>
+                          <p className="text-xs sm:text-sm text-neu-secondary leading-relaxed">
+                            {item.summary}
+                          </p>
+                        </div>
+                      </div>
+
+                      {item.url && (
+                        <a
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="neu-btn min-h-11 px-3.5 rounded-[12px] inline-flex items-center justify-center gap-1.5 font-display font-semibold text-xs text-neu-ink self-start sm:self-center shrink-0"
+                        >
+                          <span>Visit Website</span>
+                          <ExternalLinkIcon className="size-3.5 shrink-0" size={14} />
+                        </a>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
 

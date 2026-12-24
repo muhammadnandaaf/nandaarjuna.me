@@ -207,9 +207,8 @@ export function FannedCardStack({
         onPointerCancel={handlePointerEnd}
         onPointerLeave={handlePointerEnd}
         style={{ touchAction: 'pan-y' }}
-        className={`relative z-10 h-[240px] sm:h-[320px] md:h-[345px] flex items-center justify-center select-none ${
-          itemCount > 1 ? (isDragging ? 'cursor-grabbing' : 'cursor-grab') : ''
-        }`}
+        className={`relative z-10 h-[240px] sm:h-[320px] md:h-[345px] flex items-center justify-center select-none ${itemCount > 1 ? (isDragging ? 'cursor-grabbing' : 'cursor-grab') : ''
+          }`}
       >
         {items.map((item, index) => {
           const offset = getCircularOffset(index, clampedIndex, itemCount);
@@ -239,9 +238,8 @@ export function FannedCardStack({
                 }
               }}
               style={style}
-              className={`absolute w-[170px] h-[170px] sm:w-[290px] sm:h-[235px] md:w-[330px] md:h-[250px] rounded-2xl overflow-hidden bg-neu-inset transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                visible ? 'pointer-events-auto' : 'pointer-events-none'
-              } ${isActive ? 'neu-raised-elevated' : 'neu-raised-sm'}`}
+              className={`absolute w-[170px] h-[170px] sm:w-[290px] sm:h-[235px] md:w-[330px] md:h-[250px] rounded-2xl overflow-hidden bg-neu-inset transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${visible ? 'pointer-events-auto' : 'pointer-events-none'
+                } ${isActive ? 'neu-raised-elevated' : 'neu-raised-sm'}`}
             >
               {!isBroken ? (
                 <img
@@ -314,10 +312,6 @@ export function FannedCardStack({
             </button>
           </div>
         )}
-
-        <p className="text-xs font-medium text-neu-muted">
-          Click center card for details · scroll, drag, or use arrow keys
-        </p>
       </div>
     </div>
   );

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Profile } from '../models/profile';
-import { MailIcon } from './Icons';
+import { DownloadIcon, MailIcon } from './Icons';
 
 interface HeroProps {
   profile: Profile;
@@ -34,12 +34,20 @@ export function Hero({ profile, onPreviewAvatar }: HeroProps) {
             {profile.bio}
           </p>
 
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center gap-3.5 sm:gap-4">
             <a
               href="#projects"
               className="neu-accent-cta min-h-12 px-7 py-3 rounded-[14px] inline-flex items-center justify-center font-display font-semibold text-sm sm:text-base"
             >
               View Selected Work
+            </a>
+            <a
+              href={profile.cvUrl}
+              download="Muhammad-Nandaarjuna-F-CV.pdf"
+              className="neu-btn min-h-12 px-6 py-3 rounded-[14px] inline-flex items-center justify-center gap-2.5 font-display font-semibold text-sm sm:text-base text-neu-ink"
+            >
+              <DownloadIcon className="size-4 text-neu-accent shrink-0" size={16} />
+              <span>Download CV</span>
             </a>
             <a
               href={`mailto:${profile.email}`}

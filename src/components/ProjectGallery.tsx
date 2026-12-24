@@ -233,7 +233,7 @@ export function ProjectGallery({
       className="scroll-mt-24 py-14 sm:py-20 px-5 sm:px-8 lg:px-10"
     >
       <div className="max-w-6xl mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
           <div className="min-w-0">
             <p className="font-display font-semibold text-sm text-neu-accent mb-2">
               Selected Project
@@ -249,7 +249,7 @@ export function ProjectGallery({
           <div
             role="tablist"
             aria-label="Project categories"
-            className="neu-inset p-1.5 rounded-[16px] inline-flex flex-wrap gap-1.5 self-start md:self-auto"
+            className="neu-inset p-1.5 rounded-[16px] inline-flex items-center gap-1.5 w-fit max-w-full overflow-x-auto scrollbar-hide self-start lg:self-auto"
           >
             {categories.map((category, index) => {
               const isSelected = activeCategory === category.id;
@@ -267,7 +267,7 @@ export function ProjectGallery({
                   tabIndex={isSelected ? 0 : -1}
                   onClick={() => onSelectCategory(category.id)}
                   onKeyDown={(event) => handleTabKeyDown(event, index)}
-                  className={`min-h-11 px-4 sm:px-5 rounded-[12px] font-display font-semibold text-sm inline-flex items-center gap-2 transition-all ${
+                  className={`min-h-11 px-4 sm:px-5 rounded-[12px] font-display font-semibold text-sm inline-flex items-center gap-2 whitespace-nowrap shrink-0 transition-all ${
                     isSelected
                       ? 'neu-raised-sm text-neu-accent'
                       : 'text-neu-secondary hover:text-neu-ink'

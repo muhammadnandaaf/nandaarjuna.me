@@ -1,6 +1,7 @@
 export interface ExperienceHighlight {
   name: string;
   summary: string;
+  logoUrl?: string;
   url?: string;
 }
 
@@ -38,24 +39,28 @@ export const workExperiencesData: readonly WorkExperienceItem[] = [
         name: 'GA-MS (Management System)',
         summary:
           'Enterprise asset lifecycle platform with UUIDv4 QR tracking, signed-URL multi-tier approvals, and real-time WebSocket alerts (Laravel Reverb + Vue.js 3).',
+        logoUrl: '/nandaarjuna.me/work_section/menumbar_kaltim/favicon-ga.ico',
         url: 'https://gams-mk.menumbarkaltim.com/',
       },
       {
         name: 'HSE-MK (K3LH Digital Portal)',
         summary:
           'Laravel 12 + Vue 3 (Inertia.js) portal for HSE documentation, safety workflows, Axweb2 integration, and Blade PDF reporting.',
+        logoUrl: '/nandaarjuna.me/work_section/menumbar_kaltim/logo-hse2.jpg',
         url: 'https://hse-mk.menumbarkaltim.com/login',
       },
       {
         name: 'E-File (Workforce Management)',
         summary:
           'Digitized HR attendance, leave, overtime, and compensatory holiday tracking using Laravel 7 and CodeIgniter 3.',
+        logoUrl: '/nandaarjuna.me/work_section/menumbar_kaltim/favicon.png',
         url: 'https://efile.menumbarkaltim.com/app',
       },
       {
         name: 'AxWeb (Vessel Operations)',
         summary:
           'Dedicated web system documenting vessel lifecycles from docking to undocking with a real-time tracking dashboard.',
+        logoUrl: '/nandaarjuna.me/work_section/menumbar_kaltim/logo.png',
         url: 'https://axweb2-mk.menumbarkaltim.com/',
       },
       {
