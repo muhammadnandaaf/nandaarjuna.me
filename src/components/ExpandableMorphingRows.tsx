@@ -85,10 +85,8 @@ export function ExpandableMorphingRows({
           <div
             key={item.id}
             data-accent={item.accent}
-            className={`relative overflow-hidden transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
-              isOpen
-                ? 'my-1 rounded-2xl neu-raised-elevated'
-                : 'rounded-xl neu-interactive'
+            className={`relative overflow-hidden rounded-2xl neu-raised-sm [contain:layout_style] transition-colors duration-200 motion-reduce:transition-none ${
+              isOpen ? 'bg-neu-elevated!' : 'hover:bg-neu-elevated!'
             }`}
           >
             <button
@@ -101,11 +99,11 @@ export function ExpandableMorphingRows({
               aria-controls={panelId}
               onClick={() => toggleItem(item.id)}
               onKeyDown={(event) => handleKeyDown(event, index)}
-              className="w-full min-h-16 px-4 py-3.5 flex items-center justify-between gap-3 text-left rounded-[inherit]"
+              className="w-full min-h-16 px-4 py-3.5 flex items-center justify-between gap-3 text-left rounded-2xl"
             >
               <div className="flex items-center gap-3.5 min-w-0">
                 <span
-                  className={`size-10 rounded-full overflow-hidden shrink-0 bg-neu-icon-plate p-1 flex items-center justify-center transition-transform duration-300 motion-reduce:transition-none ${
+                  className={`size-10 rounded-full overflow-hidden shrink-0 bg-neu-icon-plate p-1 flex items-center justify-center transition-transform duration-200 motion-reduce:transition-none ${
                     isOpen ? 'scale-105' : ''
                   }`}
                 >
@@ -133,7 +131,7 @@ export function ExpandableMorphingRows({
 
                 <div className="min-w-0">
                   <span
-                    className={`block font-display font-semibold text-sm sm:text-base leading-snug transition-colors ${
+                    className={`block font-display font-semibold text-sm sm:text-base leading-snug transition-colors duration-200 ${
                       isOpen ? 'text-neu-accent' : 'text-neu-ink'
                     }`}
                   >
@@ -149,7 +147,7 @@ export function ExpandableMorphingRows({
                 {item.techStack.slice(0, 2).map((tech) => (
                   <span
                     key={tech}
-                    className={`hidden md:inline-flex text-[11px] font-medium px-2.5 py-0.5 rounded-full neu-inset-sm text-neu-secondary transition-opacity duration-200 motion-reduce:transition-none ${
+                    className={`hidden md:inline-flex text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-neu-inset text-neu-secondary transition-opacity duration-150 motion-reduce:transition-none ${
                       isOpen ? 'opacity-0 pointer-events-none' : 'opacity-100'
                     }`}
                   >
@@ -158,13 +156,13 @@ export function ExpandableMorphingRows({
                 ))}
 
                 <span
-                  className={`size-8 rounded-full inline-flex items-center justify-center shrink-0 transition-all duration-300 motion-reduce:transition-none ${
-                    isOpen ? 'neu-inset-sm text-neu-accent' : 'neu-raised-sm text-neu-secondary'
+                  className={`size-8 rounded-full bg-neu-inset inline-flex items-center justify-center shrink-0 transition-colors duration-200 motion-reduce:transition-none ${
+                    isOpen ? 'text-neu-accent' : 'text-neu-secondary'
                   }`}
                   aria-hidden="true"
                 >
                   <ChevronDownIcon
-                    className={`size-4 transition-transform duration-300 motion-reduce:transition-none ${
+                    className={`size-4 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
                       isOpen ? 'rotate-180' : ''
                     }`}
                     size={16}
@@ -178,12 +176,16 @@ export function ExpandableMorphingRows({
               role="region"
               aria-labelledby={triggerId}
               aria-hidden={!isOpen}
-              className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
-                isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+              className={`grid transition-[grid-template-rows] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
               }`}
             >
               <div className="overflow-hidden">
-                <div className="px-4 pb-5 pt-1 sm:pl-[70px] space-y-4">
+                <div
+                  className={`px-4 pb-5 pt-1 sm:pl-[70px] space-y-4 transition-opacity duration-150 motion-reduce:transition-none ${
+                    isOpen ? 'opacity-100' : 'opacity-0'
+                  }`}
+                >
                   <p className="text-xs sm:text-sm text-neu-secondary leading-relaxed">
                     {item.description}
                   </p>
@@ -200,7 +202,7 @@ export function ExpandableMorphingRows({
                     {item.techStack.map((tech) => (
                       <span
                         key={tech}
-                        className="neu-inset-sm px-2.5 py-1 rounded-[10px] text-xs font-medium text-neu-secondary"
+                        className="bg-neu-inset px-2.5 py-1 rounded-[10px] text-xs font-medium text-neu-secondary"
                       >
                         {tech}
                       </span>
@@ -209,7 +211,7 @@ export function ExpandableMorphingRows({
 
                   <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                     {item.isInternal ? (
-                      <span className="neu-inset-sm px-2.5 py-1 rounded-[10px] inline-flex items-center gap-1.5 text-xs font-medium text-neu-muted">
+                      <span className="bg-neu-inset px-2.5 py-1 rounded-[10px] inline-flex items-center gap-1.5 text-xs font-medium text-neu-muted">
                         <LockIcon className="size-3.5 shrink-0" size={14} />
                         <span>Internal Portal</span>
                       </span>
