@@ -24,10 +24,47 @@ export interface WorkExperienceItem {
   industry: string;
   role: string;
   period: string;
+  startDate: string;
+  endDate?: string;
   summary: string;
   highlights: readonly ExperienceHighlight[];
   techStack: readonly string[];
   photos: readonly ExperiencePhoto[];
+}
+
+export function formatExperienceDuration(
+  startDate: string,
+  endDate?: string,
+  now: Date = new Date(),
+): string {
+  const parseYearMonth = (value: string): { year: number; month: number } | null => {
+    const match = /^(\d{4})-(\d{2})$/.exec(value.trim());
+    if (!match) return null;
+    const year = Number(match[1]);
+    const month = Number(match[2]);
+    if (month < 1 || month > 12) return null;
+    return { year, month };
+  };
+
+  const start = parseYearMonth(startDate);
+  if (!start) return '';
+
+  const end = endDate
+    ? parseYearMonth(endDate)
+    : { year: now.getFullYear(), month: now.getMonth() + 1 };
+  if (!end) return '';
+
+  const totalMonths = (end.year - start.year) * 12 + (end.month - start.month) + 1;
+  if (totalMonths <= 0) return '< 1 mo';
+
+  const years = Math.floor(totalMonths / 12);
+  const months = totalMonths % 12;
+  const parts: string[] = [];
+
+  if (years > 0) parts.push(`${years} ${years === 1 ? 'yr' : 'yrs'}`);
+  if (months > 0) parts.push(`${months} ${months === 1 ? 'mo' : 'mos'}`);
+
+  return parts.join(' ');
 }
 
 export const workExperiencesData: readonly WorkExperienceItem[] = [
@@ -38,6 +75,7 @@ export const workExperiencesData: readonly WorkExperienceItem[] = [
     industry: 'Ship Building, Docking & Ship Repairs',
     role: 'Staff Software Engineer',
     period: 'March 2026 - Present',
+    startDate: '2026-03',
     summary:
       'Developing and maintaining core internal business portals for shipyard and corporate teams across General Affair asset and fleet operations, HSE safety permits, HRIS workforce administration, ERP operational workflows, and automated Telegram approvals.',
     highlights: [

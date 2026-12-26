@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { WorkExperienceItem } from '../models/experience';
+import { formatExperienceDuration, type WorkExperienceItem } from '../models/experience';
 
 interface WorkExperienceProps {
   experiences: readonly WorkExperienceItem[];
@@ -62,55 +62,64 @@ export function WorkExperience({ experiences, onSelectExperience }: WorkExperien
           </div>
         ) : (
           <div className="space-y-6">
-            {experiences.map((exp) => (
-              <button
-                key={exp.id}
-                type="button"
-                onClick={(event) => onSelectExperience(exp, event.currentTarget)}
-                className="w-full text-left neu-interactive rounded-[22px] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center gap-6 lg:gap-8 group"
-              >
-                <CompanyLogo src={exp.logoUrl} company={exp.company} />
+            {experiences.map((exp) => {
+              const duration = formatExperienceDuration(exp.startDate, exp.endDate);
 
-                <div className="flex-1 min-w-0 flex flex-col gap-4">
-                  <div className="flex flex-wrap items-start justify-between gap-3">
-                    <div className="min-w-0">
-                      <p className="font-display font-semibold text-sm text-neu-accent mb-1">
-                        {exp.role}
-                      </p>
-                      <h3 className="font-display font-bold text-2xl sm:text-3xl leading-tight text-neu-ink group-hover:text-neu-accent transition-colors">
-                        {exp.company}
-                      </h3>
-                      <p className="text-xs sm:text-sm text-neu-muted mt-0.5">{exp.industry}</p>
+              return (
+                <button
+                  key={exp.id}
+                  type="button"
+                  onClick={(event) => onSelectExperience(exp, event.currentTarget)}
+                  className="w-full text-left neu-interactive rounded-[22px] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center gap-6 lg:gap-8 group"
+                >
+                  <CompanyLogo src={exp.logoUrl} company={exp.company} />
+
+                  <div className="flex-1 min-w-0 flex flex-col gap-4">
+                    <div className="flex flex-wrap items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="font-display font-semibold text-sm text-neu-accent mb-1">
+                          {exp.role}
+                        </p>
+                        <h3 className="font-display font-bold text-2xl sm:text-3xl leading-tight text-neu-ink group-hover:text-neu-accent transition-colors">
+                          {exp.company}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-neu-muted mt-0.5">{exp.industry}</p>
+                      </div>
+
+                      <span className="neu-inset-sm px-3.5 py-2 rounded-[12px] font-display font-semibold text-xs sm:text-sm text-neu-ink shrink-0 inline-flex flex-wrap items-center gap-1.5">
+                        <span>{exp.period}</span>
+                        {duration && (
+                          <span className="text-neu-muted font-medium tabular-nums">
+                            · {duration}
+                          </span>
+                        )}
+                      </span>
                     </div>
 
-                    <span className="neu-inset-sm px-3.5 py-2 rounded-[12px] font-display font-semibold text-xs sm:text-sm text-neu-ink shrink-0">
-                      {exp.period}
-                    </span>
-                  </div>
+                    <p className="text-sm sm:text-base text-neu-secondary leading-relaxed max-w-2xl">
+                      {exp.summary}
+                    </p>
 
-                  <p className="text-sm sm:text-base text-neu-secondary leading-relaxed line-clamp-2 max-w-2xl">
-                    {exp.summary}
-                  </p>
+                    <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
+                      <div className="flex flex-wrap gap-2">
+                        {exp.highlights.map((system) => (
+                          <span
+                            key={system.id}
+                            className="neu-inset-sm px-2.5 py-1 rounded-[10px] text-xs font-medium text-neu-secondary"
+                          >
+                            {system.shortName}
+                          </span>
+                        ))}
+                      </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-                    <div className="flex flex-wrap gap-2">
-                      {exp.highlights.map((system) => (
-                        <span
-                          key={system.id}
-                          className="neu-inset-sm px-2.5 py-1 rounded-[10px] text-xs font-medium text-neu-secondary"
-                        >
-                          {system.shortName}
-                        </span>
-                      ))}
+                      <span className="font-display font-semibold text-sm text-neu-accent shrink-0">
+                        Inspect business workflows ({exp.highlights.length} systems)
+                      </span>
                     </div>
-
-                    <span className="font-display font-semibold text-sm text-neu-accent shrink-0">
-                      Inspect business workflows ({exp.highlights.length} systems)
-                    </span>
                   </div>
-                </div>
-              </button>
-            ))}
+                </button>
+              );
+            })}
           </div>
         )}
       </div>

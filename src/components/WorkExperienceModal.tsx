@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { useModalDialog } from '../controllers/useModalDialog';
-import type { WorkExperienceItem } from '../models/experience';
+import { formatExperienceDuration, type WorkExperienceItem } from '../models/experience';
 import { getTechLogoUrl } from '../models/project';
 import { ExpandableMorphingRows, type SystemItem } from './ExpandableMorphingRows';
 import { CloseIcon } from './Icons';
@@ -21,6 +21,7 @@ export function WorkExperienceModal({ experience, onClose }: WorkExperienceModal
   useModalDialog(dialogRef, closeButtonRef, onClose);
 
   const activePhoto = experience.photos[activePhotoIndex] ?? experience.photos[0];
+  const duration = formatExperienceDuration(experience.startDate, experience.endDate);
 
   const systemItems: SystemItem[] = experience.highlights.map((item) => ({
     id: item.id,
@@ -70,6 +71,7 @@ export function WorkExperienceModal({ experience, onClose }: WorkExperienceModal
             <div className="min-w-0">
               <p className="font-display font-semibold text-xs sm:text-sm text-neu-accent mb-1">
                 {experience.role} · {experience.period}
+                {duration ? ` (${duration})` : ''}
               </p>
               <h2
                 id="experience-modal-title"

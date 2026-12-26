@@ -98,9 +98,9 @@ export function ExpandableMorphingRows({
               aria-controls={panelId}
               onClick={() => toggleItem(item.id)}
               onKeyDown={(event) => handleKeyDown(event, index)}
-              className="w-full min-h-16 px-4 py-3.5 flex items-center justify-between gap-3 text-left rounded-2xl"
+              className="w-full min-h-16 px-4 py-3.5 flex items-start sm:items-center justify-between gap-3 text-left rounded-2xl"
             >
-              <div className="flex items-center gap-3.5 min-w-0">
+              <div className="flex items-start sm:items-center gap-3.5 min-w-0 flex-1">
                 <span
                   className={`size-10 rounded-full overflow-hidden shrink-0 bg-neu-icon-plate p-1 flex items-center justify-center transition-transform duration-200 motion-reduce:transition-none ${
                     isOpen ? 'scale-105' : ''
@@ -128,7 +128,7 @@ export function ExpandableMorphingRows({
                   )}
                 </span>
 
-                <div className="min-w-0">
+                <div className="min-w-0 flex-1">
                   <span
                     className={`block font-display font-semibold text-sm sm:text-base leading-snug transition-colors duration-200 ${
                       isOpen ? 'text-neu-accent' : 'text-neu-ink'
@@ -136,38 +136,25 @@ export function ExpandableMorphingRows({
                   >
                     {item.title}
                   </span>
-                  <span className="block text-xs sm:text-sm text-neu-muted truncate">
+                  <span className="block text-xs sm:text-sm text-neu-muted leading-snug mt-0.5">
                     {item.shortTagline}
                   </span>
                 </div>
               </div>
 
-              <div className="flex items-center gap-2 shrink-0">
-                {displayTags.slice(0, 2).map((tag) => (
-                  <span
-                    key={tag}
-                    className={`hidden md:inline-flex text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-neu-inset text-neu-secondary transition-opacity duration-150 motion-reduce:transition-none ${
-                      isOpen ? 'opacity-0 pointer-events-none' : 'opacity-100'
-                    }`}
-                  >
-                    {tag}
-                  </span>
-                ))}
-
-                <span
-                  className={`size-8 rounded-full bg-neu-inset inline-flex items-center justify-center shrink-0 transition-colors duration-200 motion-reduce:transition-none ${
-                    isOpen ? 'text-neu-accent' : 'text-neu-secondary'
+              <span
+                className={`size-8 rounded-full bg-neu-inset inline-flex items-center justify-center shrink-0 mt-0.5 sm:mt-0 transition-colors duration-200 motion-reduce:transition-none ${
+                  isOpen ? 'text-neu-accent' : 'text-neu-secondary'
+                }`}
+                aria-hidden="true"
+              >
+                <ChevronDownIcon
+                  className={`size-4 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                    isOpen ? 'rotate-180' : ''
                   }`}
-                  aria-hidden="true"
-                >
-                  <ChevronDownIcon
-                    className={`size-4 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
-                      isOpen ? 'rotate-180' : ''
-                    }`}
-                    size={16}
-                  />
-                </span>
-              </div>
+                  size={16}
+                />
+              </span>
             </button>
 
             <div
