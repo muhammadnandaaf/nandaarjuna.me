@@ -302,7 +302,7 @@ export function CertificationSection({
               Certifications
             </h2>
             <p className="text-sm text-neu-muted mt-1.5">
-              {certificates.length} PDF certificates · scroll, drag, or click any card to preview
+              {certificates.length} PDF certificates · Click any card to preview
             </p>
           </div>
 
@@ -383,9 +383,8 @@ export function CertificationSection({
               onTouchEnd={() => setIsTouching(false)}
               onTouchCancel={() => setIsTouching(false)}
               onScroll={handleScroll}
-              className={`flex overflow-x-auto scrollbar-hide py-6 px-5 sm:px-3 select-none ${
-                certificates.length > 1 ? (isDragging ? 'cursor-grabbing' : 'cursor-grab') : ''
-              }`}
+              className={`flex overflow-x-auto scrollbar-hide py-6 px-5 sm:px-3 select-none ${certificates.length > 1 ? (isDragging ? 'cursor-grabbing' : 'cursor-grab') : ''
+                }`}
             >
               <div ref={firstSetRef} className="flex shrink-0 gap-5 sm:gap-6 pr-5 sm:pr-6">
                 {certificates.map((cert) => (

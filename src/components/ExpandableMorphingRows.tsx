@@ -1,5 +1,3 @@
-'use client';
-
 import { useRef, useState, type KeyboardEvent } from 'react';
 import { ChevronDownIcon, ExternalLinkIcon, LockIcon } from './Icons';
 
@@ -11,9 +9,10 @@ export interface SystemItem {
   shortTagline: string;
   description: string;
   highlights?: string[];
-  techStack: string[];
+  tags?: string[];
+  techStack?: string[];
   logoUrl?: string;
-  accent: SystemAccent;
+  accent?: SystemAccent;
   websiteUrl?: string;
   isInternal?: boolean;
 }
@@ -80,11 +79,11 @@ export function ExpandableMorphingRows({
           .map((word) => word[0]?.toUpperCase() ?? '')
           .join('');
         const showLogo = Boolean(item.logoUrl && !brokenLogos[item.id]);
+        const displayTags = item.tags ?? item.techStack ?? [];
 
         return (
           <div
             key={item.id}
-            data-accent={item.accent}
             className={`relative overflow-hidden rounded-2xl neu-raised-sm [contain:layout_style] transition-colors duration-200 motion-reduce:transition-none ${
               isOpen ? 'bg-neu-elevated!' : 'hover:bg-neu-elevated!'
             }`}
@@ -144,14 +143,14 @@ export function ExpandableMorphingRows({
               </div>
 
               <div className="flex items-center gap-2 shrink-0">
-                {item.techStack.slice(0, 2).map((tech) => (
+                {displayTags.slice(0, 2).map((tag) => (
                   <span
-                    key={tech}
+                    key={tag}
                     className={`hidden md:inline-flex text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-neu-inset text-neu-secondary transition-opacity duration-150 motion-reduce:transition-none ${
                       isOpen ? 'opacity-0 pointer-events-none' : 'opacity-100'
                     }`}
                   >
-                    {tech}
+                    {tag}
                   </span>
                 ))}
 
@@ -198,16 +197,18 @@ export function ExpandableMorphingRows({
                     </ul>
                   )}
 
-                  <div className="flex flex-wrap gap-2">
-                    {item.techStack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="bg-neu-inset px-2.5 py-1 rounded-[10px] text-xs font-medium text-neu-secondary"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
+                  {displayTags.length > 0 && (
+                    <div className="flex flex-wrap gap-2">
+                      {displayTags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="bg-neu-inset px-2.5 py-1 rounded-[10px] text-xs font-medium text-neu-secondary"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  )}
 
                   <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                     {item.isInternal ? (

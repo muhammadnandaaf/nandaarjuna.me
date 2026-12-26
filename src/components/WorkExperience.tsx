@@ -94,23 +94,18 @@ export function WorkExperience({ experiences, onSelectExperience }: WorkExperien
 
                   <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
                     <div className="flex flex-wrap gap-2">
-                      {exp.techStack.slice(0, 5).map((tech) => (
+                      {exp.highlights.map((system) => (
                         <span
-                          key={tech}
+                          key={system.id}
                           className="neu-inset-sm px-2.5 py-1 rounded-[10px] text-xs font-medium text-neu-secondary"
                         >
-                          {tech}
+                          {system.shortName}
                         </span>
                       ))}
-                      {exp.techStack.length > 5 && (
-                        <span className="neu-inset-sm px-2.5 py-1 rounded-[10px] text-xs font-medium text-neu-muted">
-                          +{exp.techStack.length - 5} more
-                        </span>
-                      )}
                     </div>
 
                     <span className="font-display font-semibold text-sm text-neu-accent shrink-0">
-                      Inspect experience details ({exp.highlights.length} systems)
+                      Inspect business workflows ({exp.highlights.length} systems)
                     </span>
                   </div>
                 </div>

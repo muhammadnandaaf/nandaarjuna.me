@@ -69,12 +69,7 @@ export default function App() {
         <CertificationSection
           certificates={portfolio.certificates}
           onSelectCertificate={portfolio.openCertificate}
-          isModalOpen={
-            portfolio.selectedExperience !== null ||
-            portfolio.selectedProject !== null ||
-            portfolio.selectedCertificate !== null ||
-            portfolio.previewImage !== null
-          }
+          isModalOpen={portfolio.hasOpenModal}
         />
       </main>
 

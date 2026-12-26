@@ -113,6 +113,12 @@ export function usePortfolioController() {
   const toggleMobileMenu = useCallback(() => setMobileMenuOpen((prev) => !prev), []);
   const closeMobileMenu = useCallback(() => setMobileMenuOpen(false), []);
 
+  const hasOpenModal =
+    selectedExperience !== null ||
+    selectedProject !== null ||
+    selectedCertificate !== null ||
+    previewImage !== null;
+
   return {
     profile: profileData,
     workExperiences: workExperiencesData,
@@ -134,6 +140,7 @@ export function usePortfolioController() {
     previewImage,
     openImagePreview,
     closeImagePreview,
+    hasOpenModal,
     certificates: certificatesData,
     mobileMenuOpen,
     toggleMobileMenu,

@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
+import { useModalDialog } from '../controllers/useModalDialog';
 import type { WorkExperienceItem } from '../models/experience';
 import { getTechLogoUrl } from '../models/project';
 import { ExpandableMorphingRows, type SystemItem } from './ExpandableMorphingRows';
@@ -9,9 +10,6 @@ interface WorkExperienceModalProps {
   onClose: () => void;
 }
 
-const FOCUSABLE_SELECTOR =
-  'a[href]:not([tabindex="-1"]), button:not([disabled]):not([tabindex="-1"]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
-
 export function WorkExperienceModal({ experience, onClose }: WorkExperienceModalProps) {
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
@@ -19,6 +17,8 @@ export function WorkExperienceModal({ experience, onClose }: WorkExperienceModal
   const [logoFailed, setLogoFailed] = useState(false);
   const [brokenPhotos, setBrokenPhotos] = useState<Record<string, boolean>>({});
   const [brokenIcons, setBrokenIcons] = useState<Record<string, boolean>>({});
+
+  useModalDialog(dialogRef, closeButtonRef, onClose);
 
   const activePhoto = experience.photos[activePhotoIndex] ?? experience.photos[0];
 
@@ -28,50 +28,11 @@ export function WorkExperienceModal({ experience, onClose }: WorkExperienceModal
     shortTagline: item.shortTagline,
     description: item.summary,
     highlights: item.bullets ? [...item.bullets] : undefined,
-    techStack: [...item.techStack],
+    tags: [...item.workflowTags],
     logoUrl: item.logoUrl,
-    accent: item.accent,
     websiteUrl: item.url,
     isInternal: item.isInternal,
   }));
-
-  useEffect(() => {
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    closeButtonRef.current?.focus();
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        onClose();
-        return;
-      }
-
-      if (event.key !== 'Tab' || !dialogRef.current) return;
-
-      const focusable = Array.from(
-        dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
-      ).filter((el) => el.offsetParent !== null);
-      if (focusable.length === 0) return;
-
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [onClose]);
 
   return (
     <div
@@ -139,12 +100,18 @@ export function WorkExperienceModal({ experience, onClose }: WorkExperienceModal
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-7 flex flex-col gap-6 min-w-0">
             <section aria-labelledby="experience-systems-heading">
-              <h3
-                id="experience-systems-heading"
-                className="font-display font-semibold text-sm text-neu-ink mb-3"
-              >
-                Key Systems &amp; Achievements
-              </h3>
+              <div className="mb-3">
+                <h3
+                  id="experience-systems-heading"
+                  className="font-display font-semibold text-sm text-neu-ink"
+                >
+                  Key Systems &amp; Achievements
+                </h3>
+                <p className="text-xs text-neu-muted mt-0.5">
+                  Business process workflows and operational scope. See Projects &amp; Case Studies
+                  for technical architecture details.
+                </p>
+              </div>
               <ExpandableMorphingRows items={systemItems} defaultOpenId={systemItems[0]?.id} />
             </section>
 

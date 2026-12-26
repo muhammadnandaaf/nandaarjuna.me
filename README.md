@@ -1,6 +1,6 @@
 # Product Requirements Document (PRD): nandaarjuna.me
 
-Personal portfolio web application for **Muhammad Nandaarjuna F.** (Fullstack Web Engineer & Data Science practitioner), deployed on GitHub Pages at `/nandaarjuna.me/`.
+Personal portfolio web application for **Muhammad Nandaarjuna F.** (Full-Stack Software Engineer & Data Science practitioner), deployed on GitHub Pages at `/nandaarjuna.me/`.
 
 ---
 
@@ -35,16 +35,16 @@ Zero runtime third-party UI kits, icon packages, or animation libraries are inst
 
 ```mermaid
 graph LR
-    M["Models (src/models/*): profile, experience, project, certificate"] --> C["Controllers (src/controllers/*): useThemeController, usePortfolioController"]
-    C --> V["Views (src/components/*): Navbar, Hero, WorkExperience, ProjectGallery, FannedCardStack, CertificationSection, Footer"]
+    M["Models (src/models/*): profile, experience, project, certificate"] --> C["Controllers (src/controllers/*): useThemeController, usePortfolioController, useModalDialog"]
+    C --> V["Views (src/components/*): Navbar, Hero, WorkExperience, ExpandableMorphingRows, ProjectGallery, FannedCardStack, CertificationSection, Footer"]
     C --> MOD["Modals: WorkExperienceModal, ProjectModal, CertificateModal, ProfileModal"]
-    T["src/types/* (backwards-compatible re-exports)"] -.-> M
 ```
 
 - **Models (`src/models/`):** Pure TypeScript interfaces, static domain datasets, and slug helpers (`profile.ts`, `experience.ts`, `project.ts`, `certificate.ts`).
 - **Controllers (`src/controllers/`):**
   - `useThemeController.ts`: Manages `'light' | 'dark'` theme state, `localStorage` persistence (`nanda-theme`), `prefers-color-scheme` fallback, and `<html data-theme>` + `colorScheme` sync (paired with an inline FOUC-prevention script in `index.html`).
-  - `usePortfolioController.ts`: Centralizes active project tab state, modal state (`selectedExperience`, `selectedProject`, `selectedCertificate`, `previewImage`), mutual-exclusion modal opening, focus restoration via `lastTriggerRef`, and mobile drawer state.
+  - `usePortfolioController.ts`: Centralizes active project tab state, modal state (`selectedExperience`, `selectedProject`, `selectedCertificate`, `previewImage`, `hasOpenModal`), mutual-exclusion modal opening, focus restoration via `lastTriggerRef`, and mobile drawer state.
+  - `useModalDialog.ts`: Shared modal lifecycle hook managing body scroll lock, `Escape` close, and `Tab`/`Shift+Tab` focus trapping across all 4 modal dialogs.
 - **Views (`src/components/`):** Presentational components receiving data and callbacks via props.
 
 ---
@@ -61,15 +61,15 @@ graph LR
 ## 5. Functional Requirements by Section
 
 ### 5.1 Header & Navigation (`Navbar.tsx`)
-- Sticky neumorphic navigation bar with brand monogram (`MN`), 5 real section anchors (`#about`, `#experience`, `#projects`, `#certifications`, `#contact`), Light/Dark theme switch (`aria-pressed`), labeled mobile `Menu` drawer (`Escape` closable), and a keyboard `Skip to main content` link.
+- Sticky neumorphic navigation bar with zoomed circular brand logo (`public/logo/logo_profile.jpeg`, `MN` fallback), 5 real section anchors (`#about`, `#experience`, `#projects`, `#certifications`, `#contact`), Light/Dark theme switch (`aria-pressed`), labeled mobile `Menu` drawer (`Escape` closable), and a keyboard `Skip to main content` link.
 
 ### 5.2 Hero & Portrait Preview (`Hero.tsx`, `ProfileModal.tsx`)
-- Asymmetric 12-column introduction with role kicker, display name, bio, primary CTA (`View Selected Work` -> `#projects`), and secondary CTA (`Send an Email` -> `mailto:`).
+- Asymmetric 12-column introduction with role kicker, display name, project-aligned bio, primary CTA (`Resume` PDF download from `public/cv.pdf`), and secondary CTA (`Send an Email` -> `mailto:`).
 - Softened studio portrait frame (`fetchPriority="high"`, explicit dimensions, tonal vignette) clickable to open a full uncropped pop-up preview modal.
 
-### 5.3 Work Experience Overview & Detail Modal (`WorkExperience.tsx`, `WorkExperienceModal.tsx`)
-- **Front View:** High-level clickable preview card displaying the company logo (`public/logo/mk.png`), role (**Staff Software Engineer** at **PT. Menumbar Kaltim**, `March 2026 - Present`), summary excerpt, top stack tags, and system count cue.
-- **Detail Modal:** Opens with full summary, all 5 core enterprise systems (`GA-MS`, `HSE-MK`, `E-File`, `AxWeb`, `Automated Notification System`) with direct `Visit Website` links, full Core Stack chips, and an interactive 3-photo gallery (`work_section1..3.jpeg`).
+### 5.3 Work Experience Overview & Detail Modal (`WorkExperience.tsx`, `WorkExperienceModal.tsx`, `ExpandableMorphingRows.tsx`)
+- **Front View:** High-level clickable preview card displaying the company logo (`public/logo/mk.png`), role (**Staff Software Engineer** at **PT. Menumbar Kaltim**, `March 2026 - Present`), business-impact summary, 5 operational system pills (`GA-MS`, `HSE-MK`, `eFile`, `AXWEB2-MK`, `Telegram Bot`), and workflow inspection cue.
+- **Detail Modal:** Opens with full summary, borderless Neumorphism vertical accordion (`ExpandableMorphingRows`) detailing **business process workflows** for all 5 enterprise systems (`GA-MS`, `HSE-MK`, `eFile`, `AXWEB2-MK`, `Automated Notification System`) with uniform rounded system icons and `Visit Website` links, Core Stack chips, and an interactive 3-photo gallery (`work_section1..3.jpeg`). Technical architecture details live in Projects & Case Studies.
 
 ### 5.4 Projects & Academic Milestone (`ProjectGallery.tsx`, `FannedCardStack.tsx`, `ProjectModal.tsx`)
 - Accessible ARIA `tablist` (`ArrowLeft`/`ArrowRight`/`Home`/`End`) switching across 3 tabs:
@@ -95,19 +95,20 @@ graph LR
 nandaarjuna.me/
 ├── .github/workflows/deploy.yml   # GitHub Pages CI/CD (Node 24)
 ├── DESIGN.md                      # Visual tokens & verified contrast matrix
-├── index.html                     # Fonts, favicon, and anti-FOUC theme script
+├── index.html                     # Fonts, circular favicon script, and anti-FOUC theme script
 ├── public/
 │   ├── certificate/               # 16 certification PDFs
-│   ├── logo/                      # favicon.svg, mk.png, unmul.webp, issuer logos
+│   ├── cv.pdf                     # Downloadable personal resume
+│   ├── logo/                      # logo_profile.jpeg, mk.png, unmul.webp, issuer logos
 │   ├── project_section/           # Project screenshots grouped by domain
-│   ├── work_section/              # Work experience photos
+│   ├── work_section/              # Work experience photos & system icons
 │   └── pp.jpg                     # Hero profile portrait
 └── src/
     ├── models/                    # profile.ts, experience.ts, project.ts, certificate.ts
-    ├── controllers/               # useThemeController.ts, usePortfolioController.ts
-    ├── components/                # UI views, FannedCardStack, Icons, and modals
-    ├── types/                     # Backwards-compatible model re-exports
+    ├── controllers/               # useThemeController.ts, usePortfolioController.ts, useModalDialog.ts
+    ├── components/                # UI views, ExpandableMorphingRows, FannedCardStack, Icons, and modals
     ├── App.tsx                    # Root composition wiring controllers to views
+    ├── main.tsx                   # React root bootstrap
     └── index.css                  # Light/Dark Neumorphism CSS variables & utilities
 ```
 
